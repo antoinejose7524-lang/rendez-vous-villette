@@ -7,12 +7,17 @@
 <meta name="description" content="Une lettre de quartier, chaque matin à 6 h 30, pour tous les habitants du 19e. Relisez ici toutes les lettres déjà parues.">
 <meta property="og:title" content="Le rendez-vous de la Villette">
 <meta property="og:description" content="Une lettre de quartier, chaque matin, pour tous les habitants du 19e.">
-<meta name="theme-color" content="#8a6420">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-apple.png">
+<meta name="apple-mobile-web-app-title" content="La Villette">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='white' stroke='%238a6420' stroke-width='2'/%3E%3Cpath d='M3 7h26' stroke='%238a6420' stroke-width='5'/%3E%3Cpath d='M9 16h14M9 22h9' stroke='%231d1d1f' stroke-width='2.4'/%3E%3C/svg%3E">
 <script>
 /* clair ou sombre : comme le téléphone au départ, puis le choix du lecteur est retenu */
 {const h=document.documentElement;let f;try{f=localStorage.getItem("rv-fond")}catch(_){}
 h.dataset.fond=f||({dark:"sombre",light:"clair"})[h.dataset.theme]||(matchMedia("(prefers-color-scheme:dark)").matches?"sombre":"clair")}
+/* la barre du téléphone prend la couleur de la page */
+const barre=()=>document.querySelector("meta[name=theme-color]").content=document.documentElement.dataset.fond==="sombre"?"#121212":"#ffffff";barre();
 </script>
 <style>
 /* Mêmes valeurs que le gabarit des mails : à changer ici seulement si le gabarit change */
@@ -218,7 +223,7 @@ const ligne=(x,s="")=>`<li><a href="#${x.id}"><p class="date">${point(x)}${s}${s
 const fonds=document.querySelectorAll(".fond"),dire=()=>fonds.forEach(b=>b.innerHTML=racine.dataset.fond==="sombre"
   ?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>Fond clair'
   :'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg>Fond sombre');
-fonds.forEach(b=>b.addEventListener("click",()=>{racine.dataset.fond=racine.dataset.fond==="sombre"?"clair":"sombre";try{localStorage.setItem("rv-fond",racine.dataset.fond)}catch(_){}dire()}));dire();
+fonds.forEach(b=>b.addEventListener("click",()=>{racine.dataset.fond=racine.dataset.fond==="sombre"?"clair":"sombre";try{localStorage.setItem("rv-fond",racine.dataset.fond)}catch(_){}dire();barre()}));dire();
 
 /* être prévenu : un mail prêt à envoyer. L'adresse est assemblée ici pour éviter les robots */
 const BOITE=["antoinejose7524","gmail.com"].join("@");
