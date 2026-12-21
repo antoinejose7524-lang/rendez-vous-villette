@@ -3,197 +3,274 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le rendez-vous de la Villette — toutes les lettres</title>
-<meta name="claude:search" content="Site d'archives d'une lettre de quartier quotidienne du 19e arrondissement de Paris. On relit chaque numéro en plein écran, comme dans le mail, en fond clair ou sombre, et on trie les lettres par thème : sorties, marchés, histoire, solidarité, jeux. Design moderne vert canal et or.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Le rendez-vous de la Villette</title>
+<meta name="description" content="Une lettre de quartier, chaque matin à 6 h 30, pour tous les habitants du 19e. Relisez ici toutes les lettres déjà parues.">
+<meta property="og:title" content="Le rendez-vous de la Villette">
+<meta property="og:description" content="Une lettre de quartier, chaque matin, pour tous les habitants du 19e.">
+<meta name="theme-color" content="#8a6420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='white' stroke='%238a6420' stroke-width='2'/%3E%3Cpath d='M3 7h26' stroke='%238a6420' stroke-width='5'/%3E%3Cpath d='M9 16h14M9 22h9' stroke='%231d1d1f' stroke-width='2.4'/%3E%3C/svg%3E">
+<script>
+/* clair ou sombre : comme le téléphone au départ, puis le choix du lecteur est retenu */
+{const h=document.documentElement;let f;try{f=localStorage.getItem("rv-fond")}catch(_){}
+h.dataset.fond=f||({dark:"sombre",light:"clair"})[h.dataset.theme]||(matchMedia("(prefers-color-scheme:dark)").matches?"sombre":"clair")}
+</script>
 <style>
-:root{--bg:#f7f5f0;--card:#fff;--ink:#16181a;--muted:#5d6166;--line:#e7e3da;--gold:#8a6420;--gold2:#b8862f;--canal:#0f3d3a;--chip:#efeae0;--lbg:#ffffff;--link:#8a6420;color-scheme:light}
-:root[data-mode=dark]{--bg:#0e1012;--card:#171a1d;--ink:#eceae5;--muted:#a3a7ad;--line:#2a2e33;--gold:#d9a74a;--gold2:#e8bd6a;--canal:#0b2a28;--chip:#22262b;--lbg:#121416;--link:#e0b25c;color-scheme:dark}
+/* Mêmes valeurs que le gabarit des mails : à changer ici seulement si le gabarit change */
+:root{--bronze:#8a6420;--bord:#8a6420;--encre:#1d1d1f;--gris:#6e6e73;--trait:#e5e5ea;--feuille:#fff;--table:#f4f1ea;color-scheme:light}
+/* sombre : couleurs relevées sur le mail affiché en mode sombre */
+:root[data-fond=sombre]{--bronze:#c69c5c;--bord:#76592f;--encre:#fff;--gris:#a0a0a3;--trait:#404040;--feuille:#121212;--table:#0b0b0d;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
-a{color:var(--link)}
-button{font:inherit}
-.w{max-width:1160px;margin:0 auto;padding:0 20px}
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .w{display:flex;align-items:center;gap:10px;min-height:60px}
-.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);margin-right:auto;font-size:16px}
-.brand b{color:var(--gold)}
-.ib{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
-.ib:focus-visible,.chip:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hero{background:radial-gradient(1200px 500px at 85% -10%,#1f6b64 0%,transparent 60%),linear-gradient(160deg,#0f3d3a,#0a2624);color:#f4f1ea;padding:64px 0 56px;position:relative;overflow:hidden}
-.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;position:relative}
-.pill{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13px;font-weight:600;color:#e9d3a3}
-.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;margin:18px 0 18px}
-.hero h1 span{color:#e3b45e}
-.hero p{font-size:18px;color:#cfdcd9;max-width:32em;margin:0}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.b1,.b2{min-height:50px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:16px}
-.b1{background:#e3b45e;color:#1a1406}
-.b2{border:1px solid rgba(255,255,255,.3);color:#fff}
-.feat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:26px;text-decoration:none;color:#fff;display:block;transition:transform .2s}
-.feat:hover{transform:translateY(-3px)}
-.feat small{color:#e3b45e;font-weight:700;font-size:13px}
-.feat h2{font-size:clamp(24px,3vw,32px);margin:10px 0}
-.feat p{font-size:15px}
-.feat .go{margin-top:16px;font-weight:700;color:#e3b45e}
-.wave{position:absolute;inset:auto 0 0 0;height:90px;opacity:.25}
-.sec{padding:60px 0}
-.sec h2{font-size:clamp(30px,4.5vw,46px);font-weight:800}
-.sub{color:var(--muted);margin:10px 0 24px;max-width:46em}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;font-size:15px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:8px}
-.card{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;color:inherit;transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
-.card .n{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:14px;font-weight:600}
-.card .n b{font-size:34px;color:var(--gold);font-weight:800;letter-spacing:-.03em}
-.card h3{font-size:21px;font-weight:700}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
-.tags span{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500}
-.story{background:var(--card);border-block:1px solid var(--line)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-.story p{font-size:17px;margin:14px 0 0}
-.quote{font-size:clamp(22px,2.6vw,28px);font-weight:600;line-height:1.35;letter-spacing:-.01em}
-.quote em{color:var(--gold);font-style:normal}
-.sig{color:var(--muted);font-weight:600}
-footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
-/* lecture */
-#read{display:none}
-body.rd #home{display:none}
-body.rd #read{display:block}
-.rbar .w{max-width:760px}
-.letter{max-width:680px;margin:0 auto;padding:8px 22px 30px;background:var(--lbg)}
-.letter .bar{height:5px;background:var(--gold);border-radius:3px;margin:22px 0 26px}
-.letter h1{font-size:clamp(30px,6vw,40px);font-weight:800}
-.letter .meta{color:var(--muted);font-size:15px;margin:10px 0 6px}
-.letter section{border-top:1px solid var(--line);padding:30px 0 6px}
-.letter .lb{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
-.letter h3{font-size:clamp(21px,3.6vw,24px);font-weight:700;margin:10px 0 12px;line-height:1.25}
-.letter p{font-size:17.5px;line-height:1.65;margin:0 0 14px}
-.letter .bt{display:grid;gap:10px;margin:6px 0 18px}
-.letter .bt a{display:flex;justify-content:center;align-items:center;gap:8px;min-height:52px;padding:10px 16px;border:2px solid var(--gold);border-radius:14px;color:var(--gold);font-weight:700;text-decoration:none;text-align:center;font-size:16px}
-.letter .bt a:hover{background:var(--gold);color:var(--lbg)}
-.letter .ft .sg{font-weight:600;margin-top:18px}
-.letter .ft .sm{font-size:14px;color:var(--muted);font-style:italic;line-height:1.55}
-.pn{max-width:680px;margin:0 auto;padding:10px 22px 50px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pn a{min-height:64px;border:1px solid var(--line);border-radius:16px;padding:10px 16px;text-decoration:none;color:var(--ink);background:var(--card);display:flex;flex-direction:column;justify-content:center;font-size:14px}
-.pn a small{color:var(--muted)}
-.pn a.nx{text-align:right;grid-column:2}
-.load{padding:60px 22px;text-align:center;color:var(--muted)}
-@media(max-width:820px){.hero .w,.two{grid-template-columns:minmax(0,1fr)}.hero{padding:40px 0 48px}.lg,#mode-t{display:none}.brand{font-size:15px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;background:var(--table);color:var(--encre);font:17px/1.6 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+.feuille{max-width:680px;margin:0 auto;background:var(--feuille);border-top:4px solid #8a6420;min-height:100vh}
+.tete,.bloc{padding:32px 24px 24px}
+.tete{padding-top:14px;padding-bottom:14px}
+.barre{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.barre a,.barre button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0;border:0;background:none;color:var(--bronze);font-family:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.barre svg{flex:none}
+.bloc{border-top:1px solid var(--trait)}
+h1{font-size:30px;line-height:1.2;margin:0}
+.tete p{font-size:15px;line-height:normal;color:var(--gris);margin:4px 0 0}
+.tete h1+p{margin-top:8px}
+.lb{font-size:13px;letter-spacing:2px;color:var(--bronze);font-weight:700;text-transform:uppercase;margin:0;line-height:normal}
+.bloc .lb{margin:0}
+.lb span{text-transform:none}
+h2{font-size:21px;line-height:1.3;margin:8px 0}
+.bloc p{margin:0 0 12px}
+.bloc .date{font-size:15px;color:var(--gris);margin:0}
+.bt{display:block;width:100%;text-align:center;padding:14px;border:2px solid var(--bord);border-radius:12px;color:var(--bronze);background:none;font-family:inherit;font-size:16px;line-height:normal;font-weight:700;text-decoration:none;cursor:pointer;margin-top:12px}
+.bt.plein{background:#8a6420;border-color:#8a6420;color:#fff}
+.bt:hover{background:color-mix(in srgb,var(--bronze) 9%,transparent)}
+.bt.plein:hover{background:#775519}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
+/* le petit point devant la date */
+.pt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--p);box-shadow:inset 0 0 0 1.5px var(--b,transparent)}
+.pt[data-c=violet]{--p:#6b4488}.pt[data-c=vert]{--p:#3f7d58}.pt[data-c=rouge]{--p:#b3322f}.pt[data-c=rose]{--p:#dd94a8}.pt[data-c=blanc]{--p:#fffaf0;--b:#c49a45}
+/* sur téléphone, même grandeur que le mail affiché */
+@media(max-width:759px){.feuille{zoom:1.07}}
+:root[data-fond=sombre] .pt[data-c=violet]{--p:#a880c8}:root[data-fond=sombre] .pt[data-c=vert]{--p:#6fb189}:root[data-fond=sombre] .pt[data-c=rouge]{--p:#e0605c}
+@media(min-width:760px){
+  body{padding:40px 0}
+  .feuille{min-height:0;box-shadow:0 1px 2px rgba(60,45,15,.08),0 12px 40px rgba(60,45,15,.07)}
+  .tete,.bloc{padding:40px 56px 32px}.tete{padding-top:20px}
+  h1{font-size:40px;letter-spacing:-.01em}h2{font-size:24px}
+}
 </style>
 </head>
 <body>
-<div class="top"><div class="w">
-  <a class="brand" href="#" id="home-link">Le rendez-vous <b>de la Villette</b></a>
-  <a class="ib" href="#lettres" id="all-link"><span class="lg">Toutes les </span>lettres</a>
-  <button class="ib" id="mode" type="button" aria-label="Changer le fond : clair ou sombre">◐ <span id="mode-t">Sombre</span></button>
-</div></div>
+<div class="feuille" id="accueil">
+  <header class="tete">
+    <div class="barre"><a href="#recevoir">Recevoir la lettre</a><button class="fond" type="button"></button></div>
+    <h1>Le rendez-vous de la Villette</h1>
+    <p>Une lettre de quartier · Paris 19e</p>
+    <p>Chaque matin à 6 h 30 · 3 min de lecture</p>
+  </header>
 
-<div id="home">
-<header class="hero">
-  <svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q150 20 300 50 T600 50 T900 50 T1200 50 V90 H0Z" fill="#7cc4bc"/></svg>
-  <div class="w">
-    <div>
-      <span class="pill">Une lettre de quartier · Paris 19e</span>
-      <h1>Le rendez-vous <span>de la Villette</span></h1>
-      <p>Chaque matin à 6 h 30, trois minutes pour vivre le quartier : une sortie souvent gratuite, un marché, une histoire du 19e, un coup de main à donner. Retrouvez ici toutes les lettres déjà parues.</p>
-      <div class="ctas"><a class="b1" href="#lettres">Parcourir les lettres</a><a class="b2" href="#pourquoi">Pourquoi cette lettre ?</a></div>
-    </div>
-    <a class="feat" id="feat" href="#"></a>
-  </div>
-</header>
+  <section class="bloc">
+    <p class="lb">La dernière lettre</p>
+    <h2 id="d-titre"></h2>
+    <p class="date" id="d-date" style="margin-bottom:12px"></p>
+    <p id="d-texte"></p>
+    <a class="bt plein" id="d-lien" href="#lettres">Lire la lettre</a>
+  </section>
 
-<section class="sec" id="lettres">
-  <div class="w">
-    <h2>Toutes les lettres</h2>
-    <p class="sub">Choisissez un thème, puis touchez une lettre pour la lire en plein écran. Les informations pratiques étaient valables le jour de l'envoi : vérifiez-les avant de vous déplacer.</p>
-    <div class="chips" id="chips" role="group" aria-label="Thèmes"></div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
+  <style>
+  .themes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+  .themes button{min-height:44px;padding:0 14px;border:1px solid var(--trait);border-radius:12px;background:none;color:var(--encre);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
+  .themes button[aria-pressed=true]{border:2px solid var(--bronze);padding:0 13px;color:var(--bronze);font-weight:700}
+  .liste{list-style:none;margin:0;padding:0}
+  .liste a{display:block;padding:20px 0;color:inherit;text-decoration:none}
+  .liste li+li{border-top:1px solid var(--trait)}
+  .liste h3{font-size:19px;line-height:1.3;margin:4px 0;text-wrap:wrap}
+  .liste a:hover h3{color:var(--bronze)}
+  .liste p{margin:0;color:var(--gris);font-size:16px;line-height:1.5}
+  .bloc .note,.bloc.note p,.note{font-size:14px;color:var(--gris);line-height:1.5}
+  </style>
+  <section class="bloc" id="lettres">
+    <p class="lb">Toutes les lettres</p>
+    <h2>Relire un numéro, ou chercher par thème</h2>
+    <div class="themes" id="themes" role="group" aria-label="Thèmes"></div>
+    <ul class="liste" id="liste"></ul>
+    <button class="bt" id="plus" type="button" style="margin:4px 0 20px">Voir les lettres plus anciennes</button>
+    <p class="note">Les horaires et les adresses étaient valables le jour de l’envoi : vérifiez-les avant de vous déplacer.</p>
+  </section>
 
-<section class="sec story" id="pourquoi">
-  <div class="w two">
-    <div>
-      <p class="quote">« Mon père, agriculteur, écoutait chaque matin <em>Radio Quatre Cantons</em>, la radio locale. C'était simple, et ça créait du lien. »</p>
-      <p class="sig">Antoine José</p>
-    </div>
-    <div>
-      <p>On y apprenait les décès, les mariages, l'ouverture d'un commerce, les articles à vendre, une brebis, du cidre contre des confitures. Dans le 19e, on se croise tous les jours sans se connaître. Cette lettre veut nous rapprocher, un peu chaque matin, comme la radio de mon père rapprochait les voisins.</p>
-      <p>Elle est pour tous les habitants du 19e : croyants ou non, jeunes ou moins jeunes, habitants de longue date ou nouveaux arrivés. D'abord le quartier ; et en fin de lettre, pour qui le souhaite, une courte parole à méditer, libre à lire ou à passer.</p>
-    </div>
-  </div>
-</section>
+  <section class="bloc" id="pourquoi">
+    <p class="lb">Pourquoi cette lettre</p>
+    <h2>La radio de mon père</h2>
+    <p>Mon père, agriculteur, écoutait chaque matin Radio Quatre Cantons, la radio locale : on y apprenait les décès, les mariages, l’ouverture d’un commerce, les articles à vendre, souvent agricoles, une brebis, du cidre contre des confitures. C’était simple, et ça créait du lien.</p>
+    <p>Dans le 19e, on se croise tous les jours sans se connaître. Cette lettre veut nous rapprocher, un peu chaque matin, comme la radio de mon père rapprochait les voisins.</p>
+    <p>Elle est pour tous les habitants : croyants ou non, jeunes ou moins jeunes, habitants de longue date ou nouveaux arrivés. D’abord le quartier. Et, pour qui le souhaite, une courte parole à méditer en fin de lettre, libre à lire ou à passer.</p>
+    <p style="margin:20px 0 0">Antoine José</p>
+  </section>
 
-<section class="sec">
-  <div class="w two">
-    <h2>Le vrai but : la construire ensemble</h2>
-    <div>
-      <p style="margin-top:0;font-size:17px">La lettre n'est qu'un début. Le vrai but, c'est de la construire ensemble, en petits groupes, jeunes et moins jeunes, paroissiens ou non, chacun avec ce qu'il sait faire : une enquête dans le quartier, une photo, une relecture, une idée de sortie. Et à terme, se rencontrer pour de vrai.</p>
-      <p style="font-size:17px">Une idée, un talent à partager ? Répondez simplement à n'importe quelle lettre reçue par mail.</p>
-    </div>
-  </div>
-</section>
-<footer><div class="w">Écrite par un paroissien de Saint-Jacques-Saint-Christophe, pour tous les habitants du 19e. Préparée avec l'aide de l'IA, relue avant chaque envoi. Lettre en phase de test.</div></footer>
+  <section class="bloc" id="recevoir">
+    <p class="lb">Recevoir la lettre</p>
+    <h2>On vous prévient dès que c’est prêt</h2>
+    <p>La lettre est encore en phase de test, avec un petit groupe de lecteurs. Dites-nous si cela vous intéresse : dès que les inscriptions ouvriront, vous recevrez un mail.</p>
+    <a class="bt plein" data-prevenir href="#">Prévenez-moi</a>
+    <p class="note" style="margin:12px 0 0">Un mail déjà rédigé s’ouvre, il suffit de l’envoyer. Votre adresse servira seulement à vous prévenir, et vous pouvez demander son retrait à tout moment.</p>
+    <p data-secours hidden style="margin:12px 0 0" role="status"></p>
+  </section>
+
+  <section class="bloc">
+    <p class="lb">Et vous ?</p>
+    <h2>La construire ensemble</h2>
+    <p>Le vrai but, ce n’est pas seulement de la lire : c’est de la construire ensemble, en petits groupes, jeunes et moins jeunes, paroissiens ou non, chacun avec ce qu’il sait faire : une enquête dans le quartier, une photo, une relecture, une idée de sortie. Et à terme, se rencontrer pour de vrai.</p>
+    <p>Une idée, un talent à partager ? Répondez simplement à n’importe quelle lettre reçue par mail.</p>
+    <p style="margin-top:20px">Vous aimez cette lettre ? Faites-la découvrir à un voisin ou à un ami.</p>
+    <a class="bt plein" data-partage="wa" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+    <a class="bt" data-partage="mail">Transférer par mail</a>
+  </section>
+
+  <footer class="bloc note">
+    <p><i>Une lettre de quartier écrite par un paroissien de Saint-Jacques Saint-Christophe, pour tous les habitants du 19e : croyants ou non, jeunes ou moins jeunes. Préparée avec l’aide de l’IA, relue avant chaque envoi. Lettre en phase de test.</i></p>
+  </footer>
 </div>
 
-<div id="read">
-  <article class="letter" id="letter"></article>
-  <nav class="pn" id="pn" aria-label="Autres lettres"></nav>
+<style>
+#lecture{display:none}.lit #accueil{display:none}.lit #lecture{display:block}
+/* le corps de la lettre, comme dans le mail */
+#texte section{padding:32px 24px 24px;border-top:1px solid var(--trait)}
+#texte h3{font-size:21px;line-height:1.3;margin:8px 0}
+#texte p+h3,#texte .bt-l+h3{margin-top:16px}
+#texte p a{color:var(--bronze)}
+#texte p{margin:0 0 12px}
+#texte .bt-l{margin:12px 0 0}
+#texte .bt-l a{display:block;text-align:center;padding:14px;border:2px solid var(--bord);border-radius:12px;color:var(--bronze);font-weight:700;font-size:16px;line-height:normal;text-decoration:none}
+#texte .bt-l a+a{border:0;border-radius:4px;padding:12px 0 0;font-weight:400;font-size:14px;text-decoration:underline}
+#texte .dm i{font-style:normal}
+#texte .sg{margin-top:20px}
+#texte .sm{font-size:13px;color:var(--gris);line-height:1.5;font-style:italic;margin:0}
+.attente{padding:40px 24px;color:var(--gris)}
+@media(min-width:760px){#texte section{padding:40px 56px 32px}#texte h3{font-size:24px}}
+</style>
+<div class="feuille" id="lecture">
+  <header class="tete">
+    <div class="barre"><a href="#accueil">‹&nbsp; Accueil</a><button class="fond" type="button"></button></div>
+    <h1>Le rendez-vous de la Villette</h1>
+    <p id="l-date"></p><p id="l-temps"></p><p id="l-duree"></p>
+  </header>
+  <article id="texte"></article>
+  <section class="bloc">
+    <p>Vous aimez cette lettre ? Faites-la découvrir à un voisin ou à un ami.</p>
+    <a class="bt plein" data-partage="wa" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+    <a class="bt" data-partage="mail">Transférer par mail</a>
+  </section>
+  <nav class="bloc" aria-label="Autres lettres"><p class="lb">Continuer la lecture</p><ul class="liste" id="voisines"></ul>
+    <a class="bt" href="#accueil">Revenir à l’accueil</a>
+    <a class="bt" href="#recevoir">Recevoir la lettre</a></nav>
 </div>
 
 <script>
 {
+/* ---------- Les lettres : ajouter une ligne par nouvelle lettre ---------- */
 const L=[
-{id:"n01",n:1,d:"Lundi 14 décembre",t:"Deux minutes pour quelqu'un",r:"Un appel à une personne seule, un concert d'hiver, donner un objet chez Emmaüs Défi.",th:["Sorties","Solidarité","Église ouverte"]},
-{id:"n02",n:2,d:"Mardi 15 décembre",t:"Dire oui, puis le faire",r:"Trois sorties gratuites : jazz au conservatoire, veillée de Noël, exposition Shanghai-Paris.",th:["Sorties","Église ouverte"]},
-{id:"n03",n:3,d:"Mercredi 16 décembre",t:"Ma vocation, c'est l'Amour",r:"Réussir Noël en famille avec Radio Maria, et le canal raconté place de Joinville.",th:["Histoire du 19e","Église ouverte","Média"]},
-{id:"n04",n:4,d:"Jeudi 17 décembre",t:"Le canal raconté, place de Joinville",r:"Le marché de Joinville et ses poireaux, la rotonde de Stalingrad, la soirée canal.",th:["Marchés","Histoire du 19e","Église ouverte"]},
-{id:"n05",n:5,d:"Vendredi 18 décembre",t:"Marché Crimée, maraude du soir",r:"Clémentines au marché Crimée-Curial, veillée à la bibliothèque, la maraude du vendredi.",th:["Marchés","Sorties","Solidarité","Église ouverte"]},
-{id:"n06",n:6,d:"Samedi 19 décembre",t:"Jeux vidéo en musique à la Cité des sciences",r:"Pixels et décibels, le marché bio du CENTQUATRE, balade à la Mouzaïa, un premier mystère.",th:["Sorties","Marchés","Histoire du 19e","Mystère du 19e","Église ouverte"]},
-{id:"n07",n:7,d:"Dimanche 20 décembre",t:"Bal Pop' au CENTQUATRE",r:"On danse les années 60, les Buttes-Chaumont, une montagne fabriquée, le hangar Eiffel des MK2.",th:["Sorties","Marchés","Histoire du 19e","Mystère du 19e"]},
-{id:"n08",n:8,d:"Lundi 21 décembre",t:"Un jouet qui dort peut faire un Noël",r:"Donner chez Emmaüs Défi, Hiver Solidaire, Normalito au théâtre, le Mystère de Noël.",th:["Solidarité","Sorties","Mystère du 19e"]}];
+{id:"n01",n:1,j:"2026-12-14",t:"Deux minutes pour quelqu'un",r:"Un appel à une personne seule, un concert d'hiver, donner un objet chez Emmaüs Défi.",th:["Sorties","Solidarité","Église ouverte"]},
+{id:"n02",n:2,j:"2026-12-15",t:"Dire oui, puis le faire",r:"Trois sorties gratuites : jazz au conservatoire, veillée de Noël, exposition Shanghai-Paris.",th:["Sorties","Église ouverte"]},
+{id:"n03",n:3,j:"2026-12-16",t:"Ma vocation, c'est l'Amour",r:"Réussir Noël en famille avec Radio Maria, et le canal raconté place de Joinville.",th:["Histoire du 19e","Église ouverte","Média"]},
+{id:"n04",n:4,j:"2026-12-17",t:"Le canal raconté, place de Joinville",r:"Le marché de Joinville et ses poireaux, la rotonde de Stalingrad, la soirée canal.",th:["Marchés","Histoire du 19e","Église ouverte"]},
+{id:"n05",n:5,j:"2026-12-18",t:"Marché Crimée, maraude du soir",r:"Clémentines au marché Crimée-Curial, veillée à la bibliothèque, la maraude du vendredi.",th:["Marchés","Sorties","Solidarité","Église ouverte"]},
+{id:"n06",n:6,j:"2026-12-19",t:"Jeux vidéo en musique à la Cité des sciences",r:"Pixels et décibels, le marché bio du CENTQUATRE, balade à la Mouzaïa, un premier mystère.",th:["Sorties","Marchés","Histoire du 19e","Mystère du 19e","Église ouverte"]},
+{id:"n07",n:7,j:"2026-12-20",t:"Bal Pop' au CENTQUATRE",r:"On danse les années 60, les Buttes-Chaumont, une montagne fabriquée, le hangar Eiffel des MK2.",th:["Sorties","Marchés","Histoire du 19e","Mystère du 19e"]},
+{id:"n08",n:8,j:"2026-12-21",t:"Un jouet qui dort peut faire un Noël",r:"Donner chez Emmaüs Défi, Hiver Solidaire, Normalito au théâtre, le Mystère de Noël.",th:["Solidarité","Sorties","Mystère du 19e"]}];
 const TH=["Toutes","Sorties","Marchés","Histoire du 19e","Solidarité","Mystère du 19e","Église ouverte","Média"];
-const $=i=>document.getElementById(i);
-const root=document.documentElement;
-let cur="Toutes",mode;
-try{mode=localStorage.getItem("rv-mode")}catch(_){}
-if(!mode){const t=root.dataset.theme;mode=t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}
-const setMode=m=>{mode=m;root.dataset.mode=m;$("mode-t").textContent=m==="dark"?"Clair":"Sombre";try{localStorage.setItem("rv-mode",m)}catch(_){}};
-setMode(mode);
-$("mode").addEventListener("click",()=>setMode(mode==="dark"?"light":"dark"));
-const last=L[L.length-1];
-$("feat").href="#"+last.id;
-$("feat").innerHTML=`<small>La dernière lettre · N° ${last.n} · ${last.d}</small><h2>${last.t}</h2><p>${last.r}</p><div class="go">Lire la lettre →</div>`;
-const draw=()=>{
-  $("chips").innerHTML=TH.map(t=>`<button type="button" class="chip" aria-pressed="${t===cur}" data-t="${t}">${t}</button>`).join("");
-  $("grid").innerHTML=L.slice().reverse().filter(x=>cur==="Toutes"||x.th.includes(cur)).map(x=>`<a class="card" href="#${x.id}"><span class="n"><span>${x.d}</span><b>N° ${x.n}</b></span><h3>${x.t}</h3><p>${x.r}</p><span class="tags">${x.th.map(t=>`<span>${t}</span>`).join("")}</span></a>`).join("");
+const SITE="https://antoinejose7524-lang.github.io/rendez-vous-villette/";
+
+/* ---------- Le point de couleur devant chaque date ----------
+   Calculée toute seule, chaque année : rien à régler à la main.
+   violet : Avent, Carême / blanc : Noël, Pâques, grandes fêtes / rouge : Rameaux, Pentecôte, martyrs
+   rose : 3e dim. de l'Avent, 4e du Carême / vert : le reste de l'année */
+const J=(y,m,d)=>Date.UTC(y,m-1,d)/864e5, sem=n=>(n+4)%7;           // numéro de jour ; 0 = dimanche
+const paques=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,k=h+l-7*m+114;return J(y,k/31|0,k%31+1)};
+const avent=y=>{const n=J(y,11,27);return n+(7-sem(n))%7};
+const annees={};
+const annee=y=>{
+  if(annees[y])return annees[y];
+  const P=paques(y),A=avent(y),c={},nom={},set=(n,k,t)=>{c[n]=k;if(t)nom[n]=t};
+  let ep=J(y,1,2);while(sem(ep))ep++;
+  const bap=ep>=J(y,1,7)?ep+1:ep+7;
+  for(let n=J(y,1,1);n<=J(y,12,31);n++)
+    c[n]=n<=bap||n>=J(y,12,25)?"blanc":n<P-46?"vert":n<P?"violet":n<P+49?"blanc":n===P+49?"rouge":n<A?"vert":"violet";
+  const forte=n=>n>=P-7&&n<=P+7;
+  // fêtes qui laissent la place au dimanche
+  for(const[m,d,k,t]of[[1,25,"blanc"],[2,22,"blanc"],[4,25,"rouge"],[5,3,"rouge"],[5,14,"rouge"],[5,31,"blanc"],[6,16,"blanc"],[7,3,"rouge"],[7,11,"blanc"],[7,22,"blanc"],[7,25,"rouge"],[8,10,"rouge"],[8,24,"rouge"],[9,8,"blanc"],[9,21,"rouge"],[9,29,"blanc"],[10,9,"rouge","Saint Denis"],[10,18,"rouge"],[10,28,"rouge"],[11,30,"rouge"],[12,26,"rouge"],[12,28,"rouge"]]){const n=J(y,m,d);if(sem(n)&&!forte(n))set(n,k,t)}
+  // fêtes qui l'emportent sur un dimanche ordinaire
+  for(const[m,d,k,t]of[[2,2,"blanc","Chandeleur"],[6,24,"blanc","Saint Jean"],[6,29,"rouge"],[8,6,"blanc"],[8,15,"blanc","Assomption"],[9,14,"rouge"],[11,1,"blanc","Toussaint"],[11,2,"violet"],[11,9,"blanc"]])set(J(y,m,d),k,t);
+  let n=J(y,12,8);set(sem(n)?n:n+1,"blanc");
+  n=J(y,3,19);set(n>=P-7?P-8:sem(n)?n:n+1,"blanc");
+  n=J(y,3,25);set(forte(n)?P+8:sem(n)?n:n+1,"blanc");
+  set(A+14,"rose");set(P-21,"rose");set(P-7,"rouge","Rameaux");set(P-3,"blanc");set(P-2,"rouge","Vendredi saint");
+  set(P+56,"blanc");set(P+63,"blanc");set(P+68,"blanc");set(A-7,"blanc");
+  Object.assign(nom,{[J(y,12,25)]:"Noël",[ep]:"Épiphanie",[ep===J(y,1,3)?ep+1:J(y,1,3)]:"Sainte Geneviève",[P-47]:"Mardi gras",[P]:"Pâques",[P+39]:"Ascension",[P+49]:"Pentecôte",[J(y,1,1)]:"Jour de l'an"});
+  return annees[y]={c,nom};
 };
-$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cur=b.dataset.t;draw()}});
-const cache={};
-const route=async()=>{
-  const id=location.hash.slice(1),i=L.findIndex(x=>x.id===id);
-  if(i<0){document.body.classList.remove("rd");if(id&&$(id))$(id).scrollIntoView();else scrollTo(0,0);return}
-  document.body.classList.add("rd");scrollTo(0,0);
-  const x=L[i],p=L[i-1],n=L[i+1];
-  $("letter").innerHTML='<div class="load">Chargement de la lettre…</div>';
-  try{cache[id]=cache[id]||await (await fetch("lettres/"+id+".html")).text();
-    $("letter").innerHTML=`<div class="bar"></div><h1>Le rendez-vous de la Villette</h1>${cache[id]}`;
-  }catch(_){$("letter").innerHTML='<div class="load">La lettre n\'a pas pu être chargée. Réessayez dans un instant.</div>'}
-  document.title=`N° ${x.n} · ${x.t} — Le rendez-vous de la Villette`;
-  $("pn").innerHTML=(p?`<a href="#${p.id}"><small>← Lettre précédente</small>N° ${p.n} · ${p.t}</a>`:"")+(n?`<a class="nx" href="#${n.id}"><small>Lettre suivante →</small>N° ${n.n} · ${n.t}</a>`:"");
+const an=n=>new Date(n*864e5).getUTCFullYear();
+const couleur=n=>annee(an(n)).c[n], fete=n=>annee(an(n)).nom[n]||"";
+const $=i=>document.getElementById(i),racine=document.documentElement;
+const apo=s=>s.replace(/'/g,"’"), maj=s=>s[0].toUpperCase()+s.slice(1);
+for(const x of L){x.d=J(...x.j.split("-").map(Number));x.t=apo(x.t);x.r=apo(x.r);
+  x.q=maj(new Date(x.d*864e5).toLocaleDateString("fr-FR",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"}))}
+const point=x=>`<span class="pt" data-c="${couleur(x.d)}"></span>`;
+const ligne=(x,s="")=>`<li><a href="#${x.id}"><p class="date">${point(x)}${s}${s?x.q.toLowerCase():x.q+" · N° "+x.n}</p><h3>${x.t}</h3>${s?"":`<p>${x.r}</p>`}</a></li>`;
+
+/* fond clair ou sombre */
+const fonds=document.querySelectorAll(".fond"),dire=()=>fonds.forEach(b=>b.innerHTML=racine.dataset.fond==="sombre"
+  ?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>Fond clair'
+  :'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg>Fond sombre');
+fonds.forEach(b=>b.addEventListener("click",()=>{racine.dataset.fond=racine.dataset.fond==="sombre"?"clair":"sombre";try{localStorage.setItem("rv-fond",racine.dataset.fond)}catch(_){}dire()}));dire();
+
+/* être prévenu : un mail prêt à envoyer. L'adresse est assemblée ici pour éviter les robots */
+const BOITE=["antoinejose7524","gmail.com"].join("@");
+document.querySelectorAll("[data-prevenir]").forEach(a=>a.addEventListener("click",()=>{
+  a.href="mailto:"+BOITE+"?subject="+encodeURIComponent("Prévenez-moi : Le rendez-vous de la Villette")+"&body="+encodeURIComponent("Bonjour,\n\nJe voudrais être prévenu(e) quand les inscriptions à la lettre « Le rendez-vous de la Villette » ouvriront.\n\nMon prénom : ");
+  const p=a.parentNode.querySelector("[data-secours]");p.hidden=false;p.textContent="Rien ne s’ouvre ? Écrivez simplement « Prévenez-moi » à "+BOITE;
+}));
+
+/* la dernière lettre */
+const der=L[L.length-1];
+$("d-titre").textContent=der.t;$("d-date").innerHTML=`${point(der)}${der.q} · N° ${der.n}`;$("d-texte").textContent=der.r;$("d-lien").href="#"+der.id;
+
+/* la liste */
+let theme="Toutes",max=7;
+const lister=()=>{
+  const v=L.slice().reverse().filter(x=>theme==="Toutes"||x.th.includes(theme));
+  $("themes").innerHTML=TH.map(t=>`<button type="button" aria-pressed="${t===theme}">${t}</button>`).join("");
+  $("liste").innerHTML=v.slice(0,max).map(x=>ligne(x)).join("");$("plus").hidden=v.length<=max;$("plus").style.display=v.length<=max?"none":"";
 };
-addEventListener("hashchange",()=>{route()});
-draw();route();
+$("themes").addEventListener("click",e=>{const b=e.target.closest("button");if(b){theme=b.textContent;max=7;lister()}});
+$("plus").addEventListener("click",()=>{max+=14;lister()});
+lister();
+
+/* partager : même texte que dans la lettre, avec l'adresse du site */
+const partager=x=>{
+  const u=SITE+(x?"#"+x.id:""),t=`Je te recommande « Le rendez-vous de la Villette », une petite lettre quotidienne du quartier, 3 minutes de lecture chaque matin, pour les habitants du 19e, croyants ou non.${x?` Voici celle du ${x.q.toLowerCase()} :`:" À lire ici :"} ${u}`;
+  document.querySelectorAll("[data-partage=wa]").forEach(a=>a.href="https://wa.me/?text="+encodeURIComponent(t));
+  document.querySelectorAll("[data-partage=mail]").forEach(a=>a.href="mailto:?subject="+encodeURIComponent("Une petite lettre du quartier à découvrir")+"&body="+encodeURIComponent(t));
+};
+
+/* lire une lettre */
+const garde={};let haut=0,ouverte=null;
+const aller=async()=>{
+  const id=location.hash.slice(1),i=L.findIndex(l=>l.id===id),x=L[i];
+  if(!x){const e=ouverte;ouverte=null;document.body.classList.remove("lit");document.title="Le rendez-vous de la Villette";partager();
+    if(id&&$(id))$(id).scrollIntoView();else if(e)scrollTo(0,haut);return}
+  if(!ouverte)haut=scrollY;ouverte=x;
+  try{garde[id]??=await fetch("lettres/"+id+".html").then(r=>{if(!r.ok)throw 0;return r.text()})}catch(_){}
+  if(location.hash.slice(1)!==id)return;
+  const t=$("texte");
+  t.innerHTML=(garde[id]||'<p class="attente">Cette lettre ne s’est pas chargée. Vérifiez votre connexion, puis rouvrez-la.</p>').replace(/class="bt"/g,'class="bt-l"');
+  const m=t.querySelector(".meta"),inf=m?m.textContent.split("·").slice(1).map(s=>s.trim()).filter(s=>!s.startsWith("N°")):[];m?.remove();
+  t.querySelectorAll(".bt-l span").forEach(s=>s.remove());
+  const w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT);while(w.nextNode())w.currentNode.data=apo(w.currentNode.data);
+  t.querySelectorAll(".lb").forEach(l=>l.innerHTML=l.textContent.replace(/19e/i,"<span>19e</span>"));
+  $("l-date").innerHTML=`${point(x)}${x.q} · N° ${x.n}`;$("l-temps").textContent=apo(inf[0]||"");$("l-duree").textContent=inf[1]||"";
+  $("voisines").innerHTML=(L[i+1]?ligne(L[i+1],"Suivante : "):"")+(L[i-1]?ligne(L[i-1],"Précédente : "):"");
+  document.title=x.t+" | Le rendez-vous de la Villette";partager(x);
+  document.body.classList.add("lit");scrollTo(0,0);
+};
+history.scrollRestoration="manual";
+addEventListener("hashchange",aller);aller();
 }
 </script>
 </body>
