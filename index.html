@@ -135,6 +135,9 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
 
 <style>
 #lecture{display:none}.lit #accueil{display:none}.lit #lecture{display:block}
+#lecture{touch-action:pan-y pinch-zoom}
+#geste{display:none;font-size:13px;margin:6px 0}
+@media(pointer:coarse){#geste.vu{display:block}}
 /* le corps de la lettre, comme dans le mail */
 #texte section{padding:32px 24px 24px;border-top:1px solid var(--trait)}
 #texte h3{font-size:21px;line-height:1.3;margin:8px 0}
@@ -154,6 +157,7 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
   <header class="tete">
     <div class="barre"><a href="#accueil">‹&nbsp; Accueil</a><button class="fond" type="button"></button></div>
     <h1>Le rendez-vous de la Villette</h1>
+    <p id="geste">Glissez pour changer de lettre</p>
     <p id="l-date"></p><p id="l-temps"></p><p id="l-duree"></p>
   </header>
   <article id="texte"></article>
@@ -273,7 +277,34 @@ const aller=async()=>{
   $("voisines").innerHTML=(L[i+1]?ligne(L[i+1],"Suivante : "):"")+(L[i-1]?ligne(L[i-1],"Précédente : "):"");
   document.title=x.t+" | Le rendez-vous de la Villette";partager(x);
   document.body.classList.add("lit");scrollTo(0,0);
+  for(const v of[L[i-1],L[i+1]])if(v&&!garde[v.id])fetch("lettres/"+v.id+".html").then(r=>r.ok?r.text():null).then(h=>{if(h)garde[v.id]??=h}).catch(()=>{});
 };
+/* passer d'une lettre à l'autre en glissant le doigt : vers la droite, la précédente ; vers la gauche, la suivante */
+{const page=$("lecture"),calme=matchMedia("(prefers-reduced-motion:reduce)");
+let x0,y0,t0,dx=0,sens=0,occupe=false;
+try{if(!localStorage.getItem("rv-geste"))$("geste").classList.add("vu")}catch(_){}
+const voisine=k=>ouverte&&L[L.indexOf(ouverte)+k];
+const glisser=(x,ms)=>{page.style.transition=ms&&!calme.matches?`transform ${ms}ms cubic-bezier(.2,.7,.3,1)`:"none";page.style.transform=x?`translateX(${x})`:""};
+const attendre=ms=>new Promise(f=>setTimeout(f,calme.matches?0:ms));
+const tourner=async k=>{                          // k = 1 : lettre suivante, k = -1 : précédente
+  const v=voisine(k);if(!v||occupe)return glisser("",180);
+  occupe=true;try{localStorage.setItem("rv-geste","1")}catch(_){}$("geste").classList.remove("vu");
+  glisser(k>0?"-100%":"100%",170);await attendre(170);
+  history.replaceState(null,"","#"+v.id);await aller();          // le bouton retour ramène toujours à l'accueil
+  glisser(k>0?"100%":"-100%",0);page.offsetWidth;glisser("",230);await attendre(230);page.style.transition="";occupe=false;
+};
+page.addEventListener("touchstart",e=>{sens=0;dx=0;if(e.touches.length!==1||occupe||e.target.closest("input"))return x0=null;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=e.timeStamp},{passive:true});
+page.addEventListener("touchmove",e=>{
+  if(x0==null||sens===2)return;if(e.touches.length>1){x0=null;return glisser("",120)}
+  dx=e.touches[0].clientX-x0;const dy=e.touches[0].clientY-y0;
+  if(!sens){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;sens=Math.abs(dx)>1.3*Math.abs(dy)?1:2;if(sens===2)return}
+  glisser((voisine(dx<0?1:-1)?dx:dx*.22)+"px",0);
+},{passive:true});
+const lacher=e=>{if(x0==null||sens!==1){x0=null;return}x0=null;
+  const vite=Math.abs(dx)/Math.max(1,e.timeStamp-t0)>.45&&Math.abs(dx)>36;
+  if(e.type==="touchend"&&(vite||Math.abs(dx)>innerWidth*.26))tourner(dx<0?1:-1);else glisser("",180)};
+page.addEventListener("touchend",lacher,{passive:true});page.addEventListener("touchcancel",lacher,{passive:true});
+addEventListener("keydown",e=>{if(ouverte&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!/INPUT/.test(e.target.tagName)&&/^Arrow(Left|Right)$/.test(e.key))tourner(e.key==="ArrowRight"?1:-1)});}
 history.scrollRestoration="manual";
 addEventListener("hashchange",aller);aller();
 }
