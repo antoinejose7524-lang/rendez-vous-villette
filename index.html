@@ -269,10 +269,11 @@ const partager=x=>{
   document.querySelectorAll("[data-partage=mail]").forEach(a=>a.href="mailto:?subject="+encodeURIComponent("Une petite lettre du quartier à découvrir")+"&body="+encodeURIComponent(t));
 };
 
+const PROPOSER=false;   // mettre true pour montrer « Gardez le rendez-vous sur votre téléphone » (prévu le 4 janvier 2027)
 /* proposer l'icône : rien si elle est déjà installée, ou si le lecteur a fermé la proposition */
 {const p=document.querySelectorAll("[data-garder]"),cacher=v=>{try{localStorage.setItem("rv-appli",v)}catch(_){}p.forEach(x=>x.hidden=true)};
 let deja=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;try{deja=deja||!!localStorage.getItem("rv-appli")}catch(_){}
-p.forEach(x=>{x.hidden=deja;x.querySelector("button").addEventListener("click",()=>cacher("non"))});
+p.forEach(x=>{x.hidden=deja||!PROPOSER;x.querySelector("button").addEventListener("click",()=>cacher("non"))});
 addEventListener("beforeinstallprompt",e=>e.preventDefault());       // pas de bandeau du navigateur : la ligne suffit
 addEventListener("appinstalled",()=>cacher("installee"));}
 
