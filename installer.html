@@ -55,7 +55,12 @@ li svg{width:26px;height:26px;vertical-align:-6px;margin:0 2px;color:var(--bronz
   <h1 id="titre">Gardez le <span style="white-space:nowrap">rendez-vous</span> à portée de main</h1>
   <p id="intro">Une icône s’ajoute à votre écran d’accueil. Un doigt dessus, et la dernière lettre s’ouvre.</p>
   <p class="gris" id="rassure">Gratuit. Aucun compte à créer, aucune information demandée.</p>
-  <section id="geste" aria-live="polite"></section>
+  <section id="geste" aria-live="polite">
+    <!-- remplacé par le bon geste ; reste affiché si JavaScript est bloqué ou le navigateur trop ancien -->
+    <h2>Sur Android</h2><p>Ouvrez cette page dans Chrome, touchez les trois points, puis « Ajouter à l’écran d’accueil ».</p>
+    <h2>Sur iPhone ou iPad</h2><p>Ouvrez cette page dans Safari, touchez « Partager », puis « Sur l’écran d’accueil ».</p>
+    <h2>Rien ne marche ?</h2><p>Ce n’est pas grave : toutes les lettres se lisent sur <a href="./" style="color:var(--bronze)">la page d’accueil</a>.</p>
+  </section>
   <section class="autres" id="autres">
     <p class="gris">Pour un autre appareil :</p>
     <div role="group" aria-label="Choisir un appareil"><button type="button" data-a="iphone">iPhone ou iPad</button><button type="button" data-a="android">Android</button><button type="button" data-a="ordinateur">Ordinateur</button></div>
@@ -84,14 +89,14 @@ const ajouter="Touchez <b>Ajouter</b>, ou <b>Installer</b>.";
 
 const GESTES={
   iphone:()=>etapes("Sur votre iPhone ou iPad",[
-    `Touchez <b>Partager</b> ${PARTAGER}<small>${NAVIGATEUR==="chrome-ios"&&APPAREIL==="iphone"?"Il est en haut, à droite de l’adresse.":`Vous ne le voyez pas ? Touchez d’abord les trois points ${POINTS_H}`}</small>`,
+    `Touchez <b>Partager</b> ${PARTAGER}<small>${NAVIGATEUR==="chrome-ios"&&APPAREIL==="iphone"?"Il est en haut, à droite de l’adresse.":`Vous ne le voyez pas ? Touchez d’abord ${NAVIGATEUR==="firefox"&&APPAREIL==="iphone"?`le menu ${LIGNES} ou ${POINTS_H}`:`les trois points ${POINTS_H}`}`}</small>`,
     `Choisissez <b>Sur l’écran d’accueil</b><small>Faites défiler la liste vers le bas pour le trouver.</small>`,
     `Touchez <b>Ajouter</b><small>Si « Ouvrir comme app web » s’affiche, laissez-le activé.</small>`],
-    "« Sur l’écran d’accueil » n’apparaît pas ? Ouvrez cette page dans Safari, puis recommencez."),
+    "« Sur l’écran d’accueil » n’apparaît pas ? Ouvrez cette page dans Safari (l’icône en forme de boussole), puis recommencez."),
   android:()=>NAVIGATEUR==="samsung"&&APPAREIL==="android"
     ?etapes("Sur votre téléphone Samsung",[`Touchez le menu ${LIGNES}<small>Il est en bas, à droite.</small>`,"Choisissez <b>Ajouter la page à</b>, puis <b>Écran d’accueil</b>",ajouter])
     :etapes("Sur votre téléphone Android",[`Touchez les trois points ${POINTS}<small>Ils sont en haut ou en bas, à droite.</small>`,"Choisissez <b>Ajouter à l’écran d’accueil</b><small>Il peut aussi s’appeler « Installer l’application ».</small>",ajouter],
-    "Vous ne trouvez pas cette ligne ? Dans le même menu, touchez « Ouvrir dans Chrome », puis recommencez."),
+    NAVIGATEUR==="firefox"?"Vous ne trouvez pas cette ligne ? Ouvrez cette page dans Chrome, puis recommencez.":"Vous ne trouvez pas cette ligne ? Dans le même menu, touchez « Ouvrir dans Chrome », puis recommencez."),
   ordinateur:()=>{
     const mac=/Macintosh/.test(UA)&&!ipad,touche=mac?"⌘ + D":"Ctrl + D";
     if(mac&&NAVIGATEUR==="safari")return etapes("Sur votre Mac",["Ouvrez le menu <b>Fichier</b>, tout en haut de l’écran","Choisissez <b>Ajouter au Dock</b>","Cliquez sur <b>Ajouter</b>"],`« Ajouter au Dock » n’apparaît pas ? Ouvrez <a href="./" style="color:var(--bronze)">la page d’accueil</a>, puis appuyez sur ${touche} pour la garder dans vos favoris.`);
