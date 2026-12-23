@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La lettre sur votre écran d’accueil | Le rendez-vous de la Villette</title>
+<meta name="description" content="Gardez Le rendez-vous de la Villette à portée de main : une icône sur votre téléphone, qui ouvre la dernière lettre.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-apple.png">
+<link rel="icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-title" content="La Villette">
+<script>
+/* même fond, clair ou sombre, que sur le reste du site */
+{const h=document.documentElement;let f;try{f=localStorage.getItem("rv-fond")}catch(_){}
+h.dataset.fond=f||(matchMedia("(prefers-color-scheme:dark)").matches?"sombre":"clair");
+if(h.dataset.fond==="sombre")document.querySelector("meta[name=theme-color]").content="#121212"}
+</script>
+<style>
+/* mêmes valeurs que index.html */
+:root{--bronze:#8a6420;--bord:#8a6420;--encre:#1d1d1f;--gris:#6e6e73;--trait:#e5e5ea;--feuille:#fff;--table:#f4f1ea;color-scheme:light}
+:root[data-fond=sombre]{--bronze:#c69c5c;--bord:#76592f;--encre:#fff;--gris:#a0a0a3;--trait:#404040;--feuille:#121212;--table:#0b0b0d;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--table);color:var(--encre);font:19px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.feuille{max-width:680px;margin:0 auto;background:var(--feuille);border-top:4px solid #8a6420;min-height:100vh;padding:14px 24px 40px}
+.retour{display:inline-flex;align-items:center;min-height:44px;color:var(--bronze);font-size:16px;font-weight:700;text-decoration:none}
+.logo{display:block;width:88px;height:88px;border-radius:20px;margin:16px 0 20px}
+h1{font-size:30px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h2{font-size:21px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 12px}
+.gris{color:var(--gris);font-size:17px}
+#geste{margin:28px 0 0;padding:24px 0 0;border-top:1px solid var(--trait)}
+ol{list-style:none;margin:16px 0 0;padding:0;counter-reset:e}
+li{counter-increment:e;position:relative;padding:0 0 22px 52px;min-height:58px}
+li::before{content:counter(e);position:absolute;left:0;top:-3px;width:36px;height:36px;border-radius:50%;background:#8a6420;color:#fff;font-weight:700;display:grid;place-items:center}
+li small{display:block;font-size:17px;color:var(--gris);margin-top:4px}
+li svg{width:26px;height:26px;vertical-align:-6px;margin:0 2px;color:var(--bronze)}
+.bt{display:block;width:100%;min-height:56px;text-align:center;padding:15px;border:2px solid var(--bord);border-radius:12px;color:var(--bronze);background:none;font-family:inherit;font-size:18px;line-height:1.3;font-weight:700;text-decoration:none;cursor:pointer;margin-top:12px}
+.bt.plein{background:#8a6420;border-color:#8a6420;color:#fff}
+.aide{margin:4px 0 0;padding:16px 0 0;border-top:1px solid var(--trait);font-size:17px;color:var(--gris)}
+.autres{margin-top:32px;padding-top:20px;border-top:1px solid var(--trait)}
+.autres div{display:flex;flex-wrap:wrap;gap:8px}
+.autres button{min-height:44px;padding:0 14px;border:1px solid var(--trait);border-radius:12px;background:none;color:var(--encre);font-family:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.autres button[aria-pressed=true]{border:2px solid var(--bronze);padding:0 13px;color:var(--bronze);font-weight:700}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
+@media(min-width:760px){body{padding:40px 0}.feuille{min-height:0;padding:20px 56px 48px;box-shadow:0 1px 2px rgba(60,45,15,.08),0 12px 40px rgba(60,45,15,.07)}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<main class="feuille">
+  <a class="retour" href="./">‹&nbsp; Accueil</a>
+  <img class="logo" src="icone-192.png" alt="" width="88" height="88">
+  <h1 id="titre">Gardez le <span style="white-space:nowrap">rendez-vous</span> à portée de main</h1>
+  <p id="intro">Une icône s’ajoute à votre écran d’accueil. Un doigt dessus, et la dernière lettre s’ouvre.</p>
+  <p class="gris" id="rassure">Gratuit. Aucun compte à créer, aucune information demandée.</p>
+  <section id="geste" aria-live="polite"></section>
+  <section class="autres" id="autres">
+    <p class="gris">Pour un autre appareil :</p>
+    <div role="group" aria-label="Choisir un appareil"><button type="button" data-a="iphone">iPhone ou iPad</button><button type="button" data-a="android">Android</button><button type="button" data-a="ordinateur">Ordinateur</button></div>
+  </section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),UA=navigator.userAgent;
+const ADRESSE=location.origin+location.pathname;
+
+/* ---------- Reconnaître l'appareil et le navigateur ---------- */
+const ipad=/Macintosh/.test(UA)&&navigator.maxTouchPoints>1;          // l'iPad se présente comme un Mac
+const APPAREIL=/iPhone|iPad|iPod/.test(UA)||ipad?"iphone":/Android/.test(UA)?"android":"ordinateur";
+// page ouverte à l'intérieur d'une autre appli : l'installation y est impossible
+const DANS_APPLI=/FBAN|FBAV|Instagram|Line\/|GSA\//.test(UA)||(APPAREIL==="android"&&/; wv\)/.test(UA))||(APPAREIL==="iphone"&&!/Safari\//.test(UA));
+const NAVIGATEUR=/SamsungBrowser/.test(UA)?"samsung":/Firefox|FxiOS/.test(UA)?"firefox":/CriOS/.test(UA)?"chrome-ios":/Edg|OPR|Chrome/.test(UA)?"chrome":/Safari/.test(UA)?"safari":"autre";
+const INSTALLEE=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
+
+/* ---------- Les gestes ---------- */
+const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const PARTAGER=svg('<path d="M12 15V3M8 6.5 12 3l4 3.5M7 10H5v11h14V10h-2"/>');
+const POINTS=svg('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.4"/>'), POINTS_H=svg('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/>');
+const LIGNES=svg('<path d="M4 7h16M4 12h16M4 17h16"/>');
+const etapes=(titre,liste,aide="")=>`<h2>${titre}</h2><ol>${liste.map(e=>`<li>${e}</li>`).join("")}</ol>${aide?`<p class="aide">${aide}</p>`:""}`;
+const ajouter="Touchez <b>Ajouter</b>, ou <b>Installer</b>.";
+
+const GESTES={
+  iphone:()=>etapes("Sur votre iPhone ou iPad",[
+    `Touchez <b>Partager</b> ${PARTAGER}<small>${NAVIGATEUR==="chrome-ios"&&APPAREIL==="iphone"?"Il est en haut, à droite de l’adresse.":`Vous ne le voyez pas ? Touchez d’abord les trois points ${POINTS_H}`}</small>`,
+    `Choisissez <b>Sur l’écran d’accueil</b><small>Faites défiler la liste vers le bas pour le trouver.</small>`,
+    `Touchez <b>Ajouter</b><small>Si « Ouvrir comme app web » s’affiche, laissez-le activé.</small>`],
+    "« Sur l’écran d’accueil » n’apparaît pas ? Ouvrez cette page dans Safari, puis recommencez."),
+  android:()=>NAVIGATEUR==="samsung"&&APPAREIL==="android"
+    ?etapes("Sur votre téléphone Samsung",[`Touchez le menu ${LIGNES}<small>Il est en bas, à droite.</small>`,"Choisissez <b>Ajouter la page à</b>, puis <b>Écran d’accueil</b>",ajouter])
+    :etapes("Sur votre téléphone Android",[`Touchez les trois points ${POINTS}<small>Ils sont en haut ou en bas, à droite.</small>`,"Choisissez <b>Ajouter à l’écran d’accueil</b><small>Il peut aussi s’appeler « Installer l’application ».</small>",ajouter],
+    "Vous ne trouvez pas cette ligne ? Dans le même menu, touchez « Ouvrir dans Chrome », puis recommencez."),
+  ordinateur:()=>{
+    const mac=/Macintosh/.test(UA)&&!ipad,touche=mac?"⌘ + D":"Ctrl + D";
+    if(mac&&NAVIGATEUR==="safari")return etapes("Sur votre Mac",["Ouvrez le menu <b>Fichier</b>, tout en haut de l’écran","Choisissez <b>Ajouter au Dock</b>","Cliquez sur <b>Ajouter</b>"],`« Ajouter au Dock » n’apparaît pas ? Ouvrez <a href="./" style="color:var(--bronze)">la page d’accueil</a>, puis appuyez sur ${touche} pour la garder dans vos favoris.`);
+    return `<h2>Sur votre ordinateur</h2><p>Ouvrez <a href="./" style="color:var(--bronze)">la page d’accueil</a>, puis appuyez sur <b>${touche}</b> pour la garder dans vos favoris.</p><p class="gris">Avec Chrome ou Edge, vous pouvez aussi l’installer : une petite icône apparaît au bout de la barre d’adresse.</p>`}
+};
+const sortir=()=>`<h2>Encore un petit pas</h2><p>Cette page s’est ouverte à l’intérieur d’une autre application, où l’ajout n’est pas possible.</p>
+  <p>Ouvrez-la dans <b>${APPAREIL==="android"?"Chrome":"Safari"}</b> : elle vous montrera la suite.</p>
+  ${APPAREIL==="android"?`<a class="bt plein" href="intent://${location.host+location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Ouvrir dans Chrome</a>`:""}
+  <button class="bt${APPAREIL==="android"?"":" plein"}" type="button" id="copier">Copier l’adresse</button><p class="gris" id="copie" role="status" style="margin-top:12px"></p>`;
+
+/* ---------- Afficher ---------- */
+let invite=null,vu=APPAREIL;
+const fini=()=>{$("titre").textContent="C’est fait !";$("intro").textContent="L’icône est sur votre écran d’accueil. Elle ouvrira toujours la dernière lettre.";
+  $("rassure").hidden=$("autres").hidden=true;$("geste").innerHTML='<a class="bt plein" href="./#derniere">Lire la dernière lettre</a>'};
+const afficher=()=>{
+  const ici=vu===APPAREIL;
+  $("geste").innerHTML=ici&&DANS_APPLI?sortir():ici&&invite?`<button class="bt plein" type="button" id="installer" style="margin:0">Installer</button><p class="gris" style="margin:12px 0 0">Votre ${APPAREIL==="android"?"téléphone":"ordinateur"} vous demandera de confirmer.</p>`:GESTES[vu]();
+  document.querySelectorAll("[data-a]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===vu));
+};
+$("autres").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){vu=b.dataset.a;afficher();$("geste").scrollIntoView({block:"nearest"})}});
+$("geste").addEventListener("click",async e=>{
+  if(e.target.id==="installer"&&invite){const i=invite;invite=null;i.prompt();const{outcome}=await i.userChoice;if(outcome!=="accepted")afficher()}
+  if(e.target.id==="copier"){let ok=true;try{await navigator.clipboard.writeText(ADRESSE)}catch(_){ok=false}
+    $("copie").textContent=ok?`Adresse copiée. Collez-la dans ${APPAREIL==="android"?"Chrome":"Safari"}.`:"L’adresse à recopier : "+ADRESSE}
+});
+/* Chrome n'autorise le bouton qu'après un premier toucher et environ 30 secondes sur le site :
+   le geste à la main s'affiche donc tout de suite, et le bouton le remplace dès qu'il est permis */
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();invite=e;afficher()});
+addEventListener("appinstalled",()=>{try{localStorage.setItem("rv-appli","installee")}catch(_){}fini()});
+INSTALLEE?fini():afficher();
+}
+</script>
+</body>
+</html>
