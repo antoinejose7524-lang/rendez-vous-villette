@@ -101,6 +101,7 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
     <p class="lb">Toutes les lettres</p>
     <h2>Relire un numéro, ou chercher par thème</h2>
     <div class="themes" id="themes" role="group" aria-label="Thèmes"></div>
+    <noscript><p>Votre navigateur bloque JavaScript, nécessaire pour afficher les lettres ici. Autorisez-le pour ce site, ou ouvrez cette page dans un autre navigateur.</p></noscript>
     <ul class="liste" id="liste"></ul>
     <button class="bt" id="plus" type="button" style="margin:4px 0 20px">Voir les lettres plus anciennes</button>
     <p class="note">Les horaires et les adresses étaient valables le jour de l’envoi : vérifiez-les avant de vous déplacer.</p>
@@ -178,8 +179,9 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
     <div class="garder" data-garder hidden><a href="installer.html">Gardez le rendez-vous sur votre téléphone</a><button type="button" aria-label="Ne plus proposer">×</button></div></nav>
 </div>
 
-<script>
+<script id="programme">
 {
+/* Écrire ce script sans ?. ?? ??= ||= : les téléphones d'avant 2020 ne les comprennent pas */
 /* ---------- Les lettres : ajouter une ligne par nouvelle lettre ---------- */
 const L=[
 {id:"n01",n:1,j:"2026-12-14",t:"Deux minutes pour quelqu'un",r:"Un appel à une personne seule, un concert d'hiver, donner un objet chez Emmaüs Défi.",th:["Sorties","Solidarité","Église ouverte"]},
@@ -269,7 +271,7 @@ const partager=x=>{
 
 /* proposer l'icône : rien si elle est déjà installée, ou si le lecteur a fermé la proposition */
 {const p=document.querySelectorAll("[data-garder]"),cacher=v=>{try{localStorage.setItem("rv-appli",v)}catch(_){}p.forEach(x=>x.hidden=true)};
-let deja=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;try{deja||=!!localStorage.getItem("rv-appli")}catch(_){}
+let deja=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;try{deja=deja||!!localStorage.getItem("rv-appli")}catch(_){}
 p.forEach(x=>{x.hidden=deja;x.querySelector("button").addEventListener("click",()=>cacher("non"))});
 addEventListener("beforeinstallprompt",e=>e.preventDefault());       // pas de bandeau du navigateur : la ligne suffit
 addEventListener("appinstalled",()=>cacher("installee"));}
@@ -282,11 +284,11 @@ const aller=async()=>{
   if(!x){const e=ouverte;ouverte=null;document.body.classList.remove("lit");document.title="Le rendez-vous de la Villette";partager();
     if(id&&$(id))$(id).scrollIntoView();else if(e)scrollTo(0,haut);return}
   if(!ouverte)haut=scrollY;ouverte=x;
-  try{garde[id]??=await fetch("lettres/"+id+".html").then(r=>{if(!r.ok)throw 0;return r.text()})}catch(_){}
+  try{if(!garde[id])garde[id]=await fetch("lettres/"+id+".html").then(r=>{if(!r.ok)throw 0;return r.text()})}catch(_){}
   if(location.hash.slice(1)!==id)return;
   const t=$("texte");
   t.innerHTML=(garde[id]||'<p class="attente">Cette lettre ne s’est pas chargée. Vérifiez votre connexion, puis rouvrez-la.</p>').replace(/class="bt"/g,'class="bt-l"');
-  const m=t.querySelector(".meta"),inf=m?m.textContent.split("·").slice(1).map(s=>s.trim()).filter(s=>!s.startsWith("N°")):[];m?.remove();
+  const m=t.querySelector(".meta"),inf=m?m.textContent.split("·").slice(1).map(s=>s.trim()).filter(s=>!s.startsWith("N°")):[];if(m)m.remove();
   t.querySelectorAll(".bt-l span").forEach(s=>s.remove());
   const w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT);while(w.nextNode())w.currentNode.data=apo(w.currentNode.data);
   t.querySelectorAll(".lb").forEach(l=>l.innerHTML=l.textContent.replace(/19e/i,"<span>19e</span>"));
@@ -294,7 +296,7 @@ const aller=async()=>{
   $("voisines").innerHTML=(L[i+1]?ligne(L[i+1],"Suivante : "):"")+(L[i-1]?ligne(L[i-1],"Précédente : "):"");
   document.title=x.t+" | Le rendez-vous de la Villette";partager(x);
   document.body.classList.add("lit");scrollTo(0,0);
-  for(const v of[L[i-1],L[i+1]])if(v&&!garde[v.id])fetch("lettres/"+v.id+".html").then(r=>r.ok?r.text():null).then(h=>{if(h)garde[v.id]??=h}).catch(()=>{});
+  for(const v of[L[i-1],L[i+1]])if(v&&!garde[v.id])fetch("lettres/"+v.id+".html").then(r=>r.ok?r.text():null).then(h=>{if(h&&!garde[v.id])garde[v.id]=h}).catch(()=>{});
 };
 /* passer d'une lettre à l'autre en glissant le doigt : vers la droite, la précédente ; vers la gauche, la suivante */
 {const page=$("lecture"),calme=matchMedia("(prefers-reduced-motion:reduce)");
@@ -325,6 +327,21 @@ addEventListener("keydown",e=>{if(ouverte&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!/
 history.scrollRestoration="manual";
 addEventListener("hashchange",aller);aller();
 }
+</script>
+<script>
+/* Secours pour un navigateur trop ancien : si le programme ci-dessus n'a rien affiché, une simple liste de liens */
+(function(){
+  var liste=document.getElementById("liste"),lettres=[],motif=/\{id:"(n\d+)",n:(\d+),j:"[^"]*",t:"([^"]*)"/g,m;
+  if(liste.children.length)return;
+  while(m=motif.exec(document.getElementById("programme").textContent))lettres.unshift(m);
+  if(!lettres.length)return;
+  var lien=function(l){return "lettres/"+l[1]+".html"};
+  liste.innerHTML=lettres.map(function(l){return '<li><a href="'+lien(l)+'"><p class="date">N° '+l[2]+"</p><h3>"+l[3]+"</h3></a></li>"}).join("");
+  document.getElementById("d-titre").textContent=lettres[0][3];
+  document.getElementById("d-date").textContent="N° "+lettres[0][2];
+  document.getElementById("d-lien").href=lien(lettres[0]);
+  document.getElementById("plus").style.display="none";
+})();
 </script>
 </body>
 </html>
