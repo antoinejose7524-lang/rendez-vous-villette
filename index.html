@@ -166,6 +166,7 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
     <h1>Le rendez-vous de la Villette</h1>
     <p id="geste">Glissez pour changer de lettre</p>
     <p id="l-date"></p><p id="l-temps"></p><p id="l-duree"></p>
+    <p id="l-attente" hidden><b>C’est la dernière lettre parue.</b> La prochaine s’affichera ici dès sa parution.</p>
   </header>
   <article id="texte"></article>
   <section class="bloc">
@@ -277,6 +278,14 @@ p.forEach(x=>{x.hidden=deja||!PROPOSER;x.querySelector("button").addEventListene
 addEventListener("beforeinstallprompt",e=>e.preventDefault());       // pas de bandeau du navigateur : la ligne suffit
 addEventListener("appinstalled",()=>cacher("installee"));}
 
+/* l'icône rouvre souvent la page de la veille, restée en mémoire : au changement de jour, on recharge la dernière lettre */
+const aujourdhui=()=>{const d=new Date();return J(d.getFullYear(),d.getMonth()+1,d.getDate())},ouvertLe=aujourdhui();
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState!=="visible"||aujourdhui()===ouvertLe||navigator.onLine===false)return;
+  if(!(matchMedia("(display-mode:standalone)").matches||navigator.standalone===true))return;
+  history.replaceState(null,"","#derniere");location.reload();
+});
+
 /* lire une lettre */
 const garde={};let haut=0,ouverte=null;
 const aller=async()=>{
@@ -295,6 +304,7 @@ const aller=async()=>{
   t.querySelectorAll(".lb").forEach(l=>l.innerHTML=l.textContent.replace(/19e/i,"<span>19e</span>"));
   $("l-date").innerHTML=`${point(x)}${x.q} · N° ${x.n}`;$("l-temps").textContent=apo(inf[0]||"");$("l-duree").textContent=inf[1]||"";
   $("voisines").innerHTML=(L[i+1]?ligne(L[i+1],"Suivante : "):"")+(L[i-1]?ligne(L[i-1],"Précédente : "):"");
+  $("l-attente").hidden=x!==der||x.d>=aujourdhui();      // pas encore de lettre ce matin, ou pause : on le dit
   document.title=x.t+" | Le rendez-vous de la Villette";partager(x);
   document.body.classList.add("lit");scrollTo(0,0);
   for(const v of[L[i-1],L[i+1]])if(v&&!garde[v.id])fetch("lettres/"+v.id+".html").then(r=>r.ok?r.text():null).then(h=>{if(h&&!garde[v.id])garde[v.id]=h}).catch(()=>{});
