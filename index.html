@@ -47,6 +47,11 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
 .bt.plein{background:#8a6420;border-color:#8a6420;color:#fff}
 .bt:hover{background:color-mix(in srgb,var(--bronze) 9%,transparent)}
 .bt.plein:hover{background:#775519}
+/* la proposition discrète d'ajouter l'icône au téléphone */
+.garder{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+.garder[hidden]{display:none}
+.garder a{padding:10px 0;font-size:15px;color:var(--gris);text-underline-offset:3px}
+.garder button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--gris);font-family:inherit;font-size:24px;line-height:1;cursor:pointer}
 :focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
 /* le petit point devant la date */
 .pt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--p);box-shadow:inset 0 0 0 1.5px var(--b,transparent)}
@@ -77,6 +82,7 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
     <p class="date" id="d-date" style="margin-bottom:12px"></p>
     <p id="d-texte"></p>
     <a class="bt plein" id="d-lien" href="#lettres">Lire la lettre</a>
+    <div class="garder" data-garder hidden><a href="installer.html">Gardez le rendez-vous sur votre téléphone</a><button type="button" aria-label="Ne plus proposer">×</button></div>
   </section>
 
   <style>
@@ -168,7 +174,8 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
   </section>
   <nav class="bloc" aria-label="Autres lettres"><p class="lb">Continuer la lecture</p><ul class="liste" id="voisines"></ul>
     <a class="bt" href="#accueil">Revenir à l’accueil</a>
-    <a class="bt" href="#recevoir">Recevoir la lettre</a></nav>
+    <a class="bt" href="#recevoir">Recevoir la lettre</a>
+    <div class="garder" data-garder hidden><a href="installer.html">Gardez le rendez-vous sur votre téléphone</a><button type="button" aria-label="Ne plus proposer">×</button></div></nav>
 </div>
 
 <script>
@@ -260,9 +267,17 @@ const partager=x=>{
   document.querySelectorAll("[data-partage=mail]").forEach(a=>a.href="mailto:?subject="+encodeURIComponent("Une petite lettre du quartier à découvrir")+"&body="+encodeURIComponent(t));
 };
 
+/* proposer l'icône : rien si elle est déjà installée, ou si le lecteur a fermé la proposition */
+{const p=document.querySelectorAll("[data-garder]"),cacher=v=>{try{localStorage.setItem("rv-appli",v)}catch(_){}p.forEach(x=>x.hidden=true)};
+let deja=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;try{deja||=!!localStorage.getItem("rv-appli")}catch(_){}
+p.forEach(x=>{x.hidden=deja;x.querySelector("button").addEventListener("click",()=>cacher("non"))});
+addEventListener("beforeinstallprompt",e=>e.preventDefault());       // pas de bandeau du navigateur : la ligne suffit
+addEventListener("appinstalled",()=>cacher("installee"));}
+
 /* lire une lettre */
 const garde={};let haut=0,ouverte=null;
 const aller=async()=>{
+  if(location.hash==="#derniere")history.replaceState(null,"","#"+der.id);   // l'icône du téléphone ouvre toujours la dernière lettre
   const id=location.hash.slice(1),i=L.findIndex(l=>l.id===id),x=L[i];
   if(!x){const e=ouverte;ouverte=null;document.body.classList.remove("lit");document.title="Le rendez-vous de la Villette";partager();
     if(id&&$(id))$(id).scrollIntoView();else if(e)scrollTo(0,haut);return}
