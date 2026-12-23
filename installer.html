@@ -43,10 +43,9 @@ li svg{width:26px;height:26px;vertical-align:-6px;margin:0 2px;color:var(--bronz
 .questions{margin-top:28px;padding-top:24px;border-top:1px solid var(--trait)}
 details{border-bottom:1px solid var(--trait)}
 summary{min-height:52px;padding:13px 0;font-weight:700;cursor:pointer}
-.autres{margin-top:32px;padding-top:20px;border-top:1px solid var(--trait)}
-.autres div{display:flex;flex-wrap:wrap;gap:8px}
-.autres button{min-height:44px;padding:0 14px;border:1px solid var(--trait);border-radius:12px;background:none;color:var(--encre);font-family:inherit;font-size:16px;font-weight:500;cursor:pointer}
-.autres button[aria-pressed=true]{border:2px solid var(--bronze);padding:0 13px;color:var(--bronze);font-weight:700}
+#autres div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#autres button{min-height:44px;padding:0 14px;border:1px solid var(--trait);border-radius:12px;background:none;color:var(--encre);font-family:inherit;font-size:16px;font-weight:500;cursor:pointer}
+#autres button[aria-pressed=true]{border:2px solid var(--bronze);padding:0 13px;color:var(--bronze);font-weight:700}
 :focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
 @media(min-width:760px){body{padding:40px 0}.feuille{min-height:0;padding:20px 56px 48px;box-shadow:0 1px 2px rgba(60,45,15,.08),0 12px 40px rgba(60,45,15,.07)}h1{font-size:36px}}
 </style>
@@ -70,11 +69,8 @@ summary{min-height:52px;padding:13px 0;font-weight:700;cursor:pointer}
     <details><summary>Est-ce sans danger ?</summary><p>L’icône ouvre simplement ce site. Elle n’a pas accès à vos contacts, à vos photos ni à vos messages. On ne vous demandera jamais de mot de passe, de carte bancaire ou de paiement.</p><p>Votre téléphone affiche l’adresse <b id="adresse"></b> : c’est bien celle de ce site. Si vous voyez une autre adresse, n’allez pas plus loin.</p></details>
     <details><summary>Mon téléphone affiche un avertissement</summary><p>N’insistez pas et fermez la fenêtre. Rien n’est abîmé. Continuez à lire la lettre dans vos mails, ou demandez de l’aide à un proche.</p></details>
     <details><summary>Comment enlever l’icône ?</summary><p>Appuyez longuement dessus, puis choisissez « Désinstaller » ou « Supprimer ». Vous continuerez à recevoir la lettre par mail.</p></details>
+    <details id="autres"><summary>Ça ne marche pas ?</summary><p>Ce n’est pas grave : la lettre arrive toujours par mail.</p><p>Les étapes ne ressemblent pas à ce que vous voyez ? Choisissez votre appareil :</p><div role="group" aria-label="Choisir un appareil"><button type="button" data-a="iphone">iPhone ou iPad</button><button type="button" data-a="android">Android</button><button type="button" data-a="ordinateur">Ordinateur</button></div></details>
     <a class="bt" href="./#derniere">Lire la dernière lettre sans rien installer</a>
-  </section>
-  <section class="autres" id="autres">
-    <p class="gris">Pour un autre appareil :</p>
-    <div role="group" aria-label="Choisir un appareil"><button type="button" data-a="iphone">iPhone ou iPad</button><button type="button" data-a="android">Android</button><button type="button" data-a="ordinateur">Ordinateur</button></div>
   </section>
 </main>
 <script>
@@ -123,13 +119,13 @@ const sortir=()=>`<h2>Encore un petit pas</h2><p>Cette page s’est ouverte à l
 /* ---------- Afficher ---------- */
 let invite=null,vu=APPAREIL;
 const fini=()=>{$("titre").textContent="C’est fait !";$("intro").textContent="L’icône est sur votre écran d’accueil. Elle ouvrira toujours la dernière lettre.";
-  $("rassure").hidden=$("autres").hidden=document.querySelector(".questions").hidden=true;$("geste").innerHTML='<a class="bt plein" href="./#derniere">Lire la dernière lettre</a>'};
+  $("rassure").hidden=document.querySelector(".questions").hidden=true;$("geste").innerHTML='<a class="bt plein" href="./#derniere">Lire la dernière lettre</a>'};
 const afficher=()=>{
   const ici=vu===APPAREIL;
   $("geste").innerHTML=ici&&DANS_APPLI?sortir():ici&&invite?`<button class="bt plein" type="button" id="installer" style="margin:0">Installer</button><p class="gris" style="margin:12px 0 0">Votre ${APPAREIL==="android"?"téléphone":"ordinateur"} vous demandera de confirmer.</p>`:GESTES[vu]();
   document.querySelectorAll("[data-a]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===vu));
 };
-$("autres").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){vu=b.dataset.a;afficher();$("geste").scrollIntoView({block:"nearest"})}});
+$("autres").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){vu=b.dataset.a;afficher();$("geste").scrollIntoView({block:"start"})}});
 $("geste").addEventListener("click",async e=>{
   if(e.target.id==="installer"&&invite){const i=invite;invite=null;i.prompt();const{outcome}=await i.userChoice;if(outcome!=="accepted")afficher()}
   if(e.target.id==="copier"){let ok=true;try{await navigator.clipboard.writeText(ADRESSE)}catch(_){ok=false}
