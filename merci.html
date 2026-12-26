@@ -70,7 +70,7 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
     <p id="choix">Votre avis nous aide à choisir les prochains sujets.</p>
   </header>
   <section class="bloc">
-    <p>Une idée, un reproche, une adresse à partager&nbsp;? Une ligne suffit, et elle nous apprend plus qu’un chiffre.</p>
+    <p>Une idée, un reproche, une adresse à partager&nbsp;? Un article vous a déplu&nbsp;? Une ligne suffit.</p>
     <button class="bt plein" type="button" id="mot" hidden>Ajouter un mot</button>
     <a class="bt" href="./">Relire toutes les lettres</a>
     <p class="date" style="margin-top:16px">Vous pouvez maintenant fermer cette page et reprendre votre lecture.</p>
@@ -78,12 +78,12 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
 </div>
 <script>
 (function(){
-/* adresse de la page : merci.html?numéro-article-avis, par exemple ?13-s-3 */
+/* adresse de la page : merci.html?numéro-article-avis, par exemple ?13-s ou ?13-s-3 */
 var A={s:"le sapin",j:"le jeu",c:"le concert",p:"les soldes",m:"le Mystère"},V=["pas du tout","un peu","beaucoup","à la folie"];
-var m=/^\?(\d+)-([a-z])-([0-3])(&|$)/.exec(location.search),sujet="Mon avis sur la lettre";
+var m=/^\?(\d+)-([a-z])(?:-([0-3]))?(&|$)/.exec(location.search),sujet="Mon avis sur la lettre";
 if(m&&A[m[2]]){
-  document.getElementById("choix").textContent="Pour "+A[m[2]]+", vous avez choisi : "+V[+m[3]]+".";
-  sujet="Avis N° "+m[1]+" · "+A[m[2]]+" · "+V[+m[3]];
+  document.getElementById("choix").textContent=m[3]?"Pour "+A[m[2]]+", vous avez choisi : "+V[+m[3]]+".":"Vous avez aimé "+A[m[2]]+".";
+  sujet="Avis N° "+m[1]+" · "+A[m[2]]+" · "+(m[3]?V[+m[3]]:"j’aime");
 }
 var b=document.getElementById("mot");b.hidden=false;
 b.onclick=function(){location.href="mailto:"+["lesrendezvousdesquartiers","gmail.com"].join("@")+"?subject="+encodeURIComponent(sujet)};
