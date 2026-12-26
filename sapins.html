@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Où déposer votre sapin, au plus près · Le rendez-vous de la Villette</title>
+<meta name="description" content="Les seize points du 19e où déposer votre sapin, classés du plus proche au plus lointain.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='white' stroke='%238a6420' stroke-width='2'/%3E%3Cpath d='M3 7h26' stroke='%238a6420' stroke-width='5'/%3E%3Cpath d='M9 16h14M9 22h9' stroke='%231d1d1f' stroke-width='2.4'/%3E%3C/svg%3E">
+<script>
+/* clair ou sombre : comme le téléphone au départ, puis le choix du lecteur est retenu */
+{const h=document.documentElement;let f;try{f=localStorage.getItem("rv-fond")}catch(_){}
+h.dataset.fond=f||({dark:"sombre",light:"clair"})[h.dataset.theme]||(matchMedia("(prefers-color-scheme:dark)").matches?"sombre":"clair")}
+/* la barre du téléphone prend la couleur de la page */
+const barre=()=>document.querySelector("meta[name=theme-color]").content=document.documentElement.dataset.fond==="sombre"?"#121212":"#ffffff";barre();
+</script>
+<style>
+/* Mêmes valeurs que le gabarit des mails : à changer ici seulement si le gabarit change */
+:root{--bronze:#8a6420;--bord:#8a6420;--encre:#1d1d1f;--gris:#6e6e73;--trait:#e5e5ea;--feuille:#fff;--table:#f4f1ea;color-scheme:light}
+/* sombre : couleurs relevées sur le mail affiché en mode sombre */
+:root[data-fond=sombre]{--bronze:#c69c5c;--bord:#76592f;--encre:#fff;--gris:#a0a0a3;--trait:#404040;--feuille:#121212;--table:#0b0b0d;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;background:var(--table);color:var(--encre);font:17px/1.6 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+.feuille{max-width:680px;margin:0 auto;background:var(--feuille);border-top:4px solid #8a6420;min-height:100vh}
+.tete,.bloc{padding:32px 24px 24px}
+.tete{padding-top:14px;padding-bottom:14px}
+.barre{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.barre a,.barre button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0;border:0;background:none;color:var(--bronze);font-family:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.barre svg{flex:none}
+.bloc{border-top:1px solid var(--trait)}
+h1{font-size:30px;line-height:1.2;margin:0}
+.tete p{font-size:15px;line-height:normal;color:var(--gris);margin:4px 0 0}
+.tete h1+p{margin-top:8px}
+.lb{font-size:13px;letter-spacing:2px;color:var(--bronze);font-weight:700;text-transform:uppercase;margin:0;line-height:normal}
+.bloc .lb{margin:0}
+.lb span{text-transform:none}
+h2{font-size:21px;line-height:1.3;margin:8px 0}
+.bloc p{margin:0 0 12px}
+.bloc .date{font-size:15px;color:var(--gris);margin:0}
+.bt{display:block;width:100%;text-align:center;padding:14px;border:2px solid var(--bord);border-radius:12px;color:var(--bronze);background:none;font-family:inherit;font-size:16px;line-height:normal;font-weight:700;text-decoration:none;cursor:pointer;margin-top:12px}
+.bt.plein{background:#8a6420;border-color:#8a6420;color:#fff}
+.bt:hover{background:color-mix(in srgb,var(--bronze) 9%,transparent)}
+.bt.plein:hover{background:#775519}
+/* la proposition discrète d'ajouter l'icône au téléphone */
+.garder{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+.garder[hidden]{display:none}
+.garder a{padding:10px 0;font-size:15px;color:var(--gris);text-underline-offset:3px}
+.garder button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--gris);font-family:inherit;font-size:24px;line-height:1;cursor:pointer}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
+/* le petit point devant la date */
+.pt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--p);box-shadow:inset 0 0 0 1.5px var(--b,transparent)}
+.pt[data-c=violet]{--p:#6b4488}.pt[data-c=vert]{--p:#3f7d58}.pt[data-c=rouge]{--p:#b3322f}.pt[data-c=rose]{--p:#dd94a8}.pt[data-c=blanc]{--p:#fffaf0;--b:#c49a45}
+/* sur téléphone, même grandeur que le mail affiché */
+@media(max-width:759px){.feuille{zoom:1.07}}
+:root[data-fond=sombre] .pt[data-c=violet]{--p:#a880c8}:root[data-fond=sombre] .pt[data-c=vert]{--p:#6fb189}:root[data-fond=sombre] .pt[data-c=rouge]{--p:#e0605c}
+@media(min-width:760px){
+  body{padding:40px 0}
+  .feuille{min-height:0;box-shadow:0 1px 2px rgba(60,45,15,.08),0 12px 40px rgba(60,45,15,.07)}
+  .tete,.bloc{padding:40px 56px 32px}.tete{padding-top:20px}
+  h1{font-size:40px;letter-spacing:-.01em}h2{font-size:24px}
+}
+</style>
+<style>
+.lieux{list-style:none;margin:16px 0 0;padding:0}
+.lieux li{border-top:1px solid var(--trait)}
+.lieux a{display:block;padding:12px 0;color:var(--encre);text-decoration:none;line-height:1.45}
+.lieux b{color:var(--bronze);text-decoration:underline;text-underline-offset:3px}
+.lieux small{font-size:15px;color:var(--gris)}
+.lieux .d{float:right;font-weight:700;margin-left:10px}
+#etat{margin:12px 0 0}#etat:empty{display:none}
+</style>
+</head>
+<body>
+<div class="feuille">
+  <header class="tete">
+    <div class="barre"><a href="./">Le rendez-vous de la Villette</a></div>
+    <h1>Où déposer votre sapin&nbsp;?</h1>
+    <p>Paris 19e · jusqu’au 20 janvier 2027</p>
+  </header>
+  <section class="bloc">
+    <button class="bt plein" type="button" id="ici" hidden>Classer du plus proche au plus loin</button>
+    <p id="etat" role="status"></p>
+    <p class="date" id="vie" hidden style="margin-top:12px">Votre téléphone va demander l’accès à votre position. Elle reste dans votre téléphone&nbsp;: nous ne la voyons pas et rien n’est enregistré.</p>
+    <p style="margin:16px 0 0">Touchez un lieu pour ouvrir l’itinéraire à pied.</p>
+    <ul class="lieux" id="lieux">
+<li data-lat="48.88876" data-lon="2.38861"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Quai%20de%20la%20Garonne%2C%20rue%20Adolphe%20Mille%2C%2075019%20Paris&amp;travelmode=walking"><b>Quai de la Garonne</b><span class="d"></span><br><small>angle rue Adolphe Mille · à toute heure</small></a></li>
+<li data-lat="48.89898" data-lon="2.37571"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Square%20Claude%20Bernard%2C%20176%20boulevard%20Macdonald%2C%2075019%20Paris&amp;travelmode=walking"><b>Square Claude Bernard</b><span class="d"></span><br><small>176 boulevard Macdonald · à toute heure</small></a></li>
+<li data-lat="48.87391" data-lon="2.37631"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Jardin%20R%C3%A9beval%2C%20place%20Marcel%20Achard%2C%2075019%20Paris&amp;travelmode=walking"><b>Jardin Rébeval</b><span class="d"></span><br><small>place Marcel Achard · à toute heure</small></a></li>
+<li data-lat="48.89787" data-lon="2.37618"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Promenade%20Ces%C3%A1ria%20%C3%89vora%2C%20rue%20Ces%C3%A1ria%20%C3%89vora%2C%2075019%20Paris&amp;travelmode=walking"><b>Promenade Cesária Évora</b><span class="d"></span><br><small>rue Cesária Évora · à toute heure</small></a></li>
+<li data-lat="48.88913" data-lon="2.37951"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Square%20Serge%20Reggiani%2C%201%20place%20de%20Bitche%2C%2075019%20Paris&amp;travelmode=walking"><b>Square Serge Reggiani</b><span class="d"></span><br><small>1 place de Bitche · aux heures du square</small></a></li>
+<li data-lat="48.87743" data-lon="2.39305"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Square%20Monseigneur%20Maillet%2C%20place%20des%20F%C3%AAtes%2C%2075019%20Paris&amp;travelmode=walking"><b>Square Monseigneur Maillet</b><span class="d"></span><br><small>place des Fêtes · aux heures du square</small></a></li>
+<li data-lat="48.88153" data-lon="2.39711"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Butte%20du%20Chapeau%20Rouge%2C%205%20avenue%20Debidour%2C%2075019%20Paris&amp;travelmode=walking"><b>Butte du Chapeau Rouge</b><span class="d"></span><br><small>5 avenue Debidour · aux heures du square</small></a></li>
+<li data-lat="48.88594" data-lon="2.39294"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Square%20du%20Petit%20Bois%2C%2079%20all%C3%A9e%20Darius%20Milhaud%2C%2075019%20Paris&amp;travelmode=walking"><b>Square du Petit Bois</b><span class="d"></span><br><small>79 allée Darius Milhaud · aux heures du square</small></a></li>
+<li data-lat="48.88566" data-lon="2.37712"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Square%20Marcel%20Mouloudji%2C%2012%20rue%20Pierre%20Reverdy%2C%2075019%20Paris&amp;travelmode=walking"><b>Square Marcel Mouloudji</b><span class="d"></span><br><small>12 rue Pierre Reverdy · aux heures du square</small></a></li>
+<li data-lat="48.88844" data-lon="2.39793"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Square%20de%20la%20Marseillaise%2C%20rue%20de%20la%20Marseillaise%2C%2075019%20Paris&amp;travelmode=walking"><b>Square de la Marseillaise</b><span class="d"></span><br><small>rue de la Marseillaise · aux heures du square</small></a></li>
+<li data-lat="48.87899" data-lon="2.37867"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=2%20rue%20Manin%2C%2075019%20Paris&amp;travelmode=walking"><b>Buttes-Chaumont</b><span class="d"></span><br><small>2 rue Manin · aux heures du square</small></a></li>
+<li data-lat="48.88213" data-lon="2.38209"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=4%20rue%20Manin%2C%2075019%20Paris&amp;travelmode=walking"><b>Buttes-Chaumont</b><span class="d"></span><br><small>4 rue Manin · aux heures du square</small></a></li>
+<li data-lat="48.88289" data-lon="2.38536"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=6%20rue%20Manin%2C%2075019%20Paris&amp;travelmode=walking"><b>Buttes-Chaumont</b><span class="d"></span><br><small>6 rue Manin · aux heures du square</small></a></li>
+<li data-lat="48.87647" data-lon="2.38102"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=1%20rue%20Botzaris%2C%2075019%20Paris&amp;travelmode=walking"><b>Buttes-Chaumont</b><span class="d"></span><br><small>1 rue Botzaris · aux heures du square</small></a></li>
+<li data-lat="48.87795" data-lon="2.38109"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=3%20rue%20Botzaris%2C%2075019%20Paris&amp;travelmode=walking"><b>Buttes-Chaumont</b><span class="d"></span><br><small>3 rue Botzaris · aux heures du square</small></a></li>
+<li data-lat="48.87968" data-lon="2.38833"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=7%20rue%20Botzaris%2C%2075019%20Paris&amp;travelmode=walking"><b>Buttes-Chaumont</b><span class="d"></span><br><small>7 rue Botzaris · aux heures du square</small></a></li>
+    </ul>
+    <a class="bt" href="https://www.paris.fr/pages/recyclons-nos-sapins-3193">Vérifier l’horaire d’un jardin</a>
+    <p class="date" style="margin-top:16px">Adresses&nbsp;: Ville de Paris, relevées le 26 décembre 2026.</p>
+  </section>
+</div>
+<script>
+(function(){
+var b=document.getElementById("ici"),e=document.getElementById("etat"),u=document.getElementById("lieux"),v=document.getElementById("vie");
+if(!navigator.geolocation)return;
+b.hidden=false;v.hidden=false;
+function metres(a,o,c,p){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((p-o)*r/2);
+  return 12742000*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y))}
+function texte(m){return m<1000?Math.max(50,Math.round(m/50)*50)+" m":(Math.round(m/100)/10).toString().replace(".",",")+" km"}
+b.onclick=function(){
+  b.disabled=true;e.textContent="Recherche de votre position…";
+  navigator.geolocation.getCurrentPosition(function(p){
+    var l=[].slice.call(u.children);
+    l.forEach(function(i){i.m=metres(p.coords.latitude,p.coords.longitude,+i.getAttribute("data-lat"),+i.getAttribute("data-lon"));
+      i.querySelector(".d").textContent=texte(i.m)});
+    l.sort(function(x,y){return x.m-y.m}).forEach(function(i){u.appendChild(i)});
+    b.disabled=false;b.textContent="Actualiser ma position";v.hidden=true;
+    e.textContent="Classé du plus proche au plus loin. Distances approximatives, en ligne droite : à pied, comptez un peu plus."
+      +(p.coords.accuracy>500?" Votre position est approximative, le classement aussi.":"");
+  },function(x){
+    b.disabled=false;
+    e.textContent=x.code===1?"Votre téléphone n’a pas donné la position. Les adresses restent toutes ci-dessous. Pour réessayer, autorisez la position ou ouvrez cette page dans Chrome ou Safari."
+      :"Position introuvable pour l’instant. Réessayez dehors ou près d’une fenêtre.";
+  },{timeout:15000,maximumAge:60000});
+};
+})();
+</script>
+</body>
+</html>
