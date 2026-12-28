@@ -60,7 +60,17 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
   .tete,.bloc{padding:40px 56px 32px}.tete{padding-top:20px}
   h1{font-size:40px;letter-spacing:-.01em}h2{font-size:24px}
 }
+/* téléphone réglé sur « version pour ordinateur » : la page serait minuscule, on la remet à sa taille */
+.petit body{padding:0}
+.petit .feuille{max-width:none;min-height:0;box-shadow:none}
+.petit .tete,.petit .bloc{padding:32px 24px 24px}.petit .tete{padding-top:14px;padding-bottom:14px}
+.petit h1{font-size:30px}
 </style>
+<script>
+{const e=Math.min(screen.width,screen.height),l=window.innerWidth;
+if(e<600&&screen.width<600&&l>e*1.5){const h=document.documentElement;h.className="petit";
+document.addEventListener("DOMContentLoaded",()=>{document.querySelector(".feuille").style.zoom=l/screen.width})}}
+</script>
 </head>
 <body>
 <div class="feuille">
