@@ -3,7 +3,7 @@
  "short_name": "La Villette",
  "description": "Une lettre de quartier, chaque matin, pour tous les habitants du 19e.",
  "lang": "fr",
- "id": "/rendez-vous-villette/",
+ "id": "/villette/",
  "start_url": "./#derniere",
  "scope": "./",
  "display": "standalone",
