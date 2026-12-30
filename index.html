@@ -407,7 +407,8 @@ document.querySelector(".inscrire").addEventListener("submit",async e=>{
   const dit=t=>{p.textContent=t;p.hidden=false};b.disabled=true;
   f.elements.ENVIES.value=[...f.querySelectorAll("[data-envies]")].map(g=>[g.dataset.envies,[...g.querySelectorAll(":checked")].map(x=>x.value).join(", ")]).filter(x=>x[1]).map(x=>x.join(" : ")).join(" | ");
   try{const r=await fetch(f.action+"?isAjax=1",{method:"POST",body:new FormData(f)}),j=await r.json();
-    if(r.ok&&j.success){fini(f)}
+    /* Brevo répond « success » sans message quand il écarte l'envoi en silence : ce n'est pas une inscription */
+    if(r.ok&&j.success&&j.message){fini(f)}
     else dit("L’inscription n’a pas fonctionné. Vérifiez votre adresse et recommencez.")
   }catch(_){dit("L’inscription n’a pas pu partir. Réessayez dans un instant.")}
   b.disabled=false});
