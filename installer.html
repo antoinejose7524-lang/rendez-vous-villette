@@ -95,6 +95,11 @@ const APPAREIL=/iPhone|iPad|iPod/.test(UA)||ipad?"iphone":/Android/.test(UA)?"an
 // page ouverte à l'intérieur d'une autre appli : l'installation y est impossible
 const DANS_APPLI=/FBAN|FBAV|Instagram|Line\/|GSA\//.test(UA)||(APPAREIL==="android"&&/; wv\)/.test(UA))||(APPAREIL==="iphone"&&!/Safari\//.test(UA));
 const NAVIGATEUR=/SamsungBrowser/.test(UA)?"samsung":/Firefox|FxiOS/.test(UA)?"firefox":/CriOS/.test(UA)?"chrome-ios":/Edg|OPR|Chrome/.test(UA)?"chrome":/Safari/.test(UA)?"safari":"autre";
+/* Sur Android, seul le vrai Chrome pose l'icône de façon fiable. Brave se présente comme Chrome, mais sur Xiaomi il annonce
+   l'installation sans poser d'icône (vu le 30 déc. 2026). Samsung Internet affiche un avertissement inquiétant (Play Protect). */
+const MARQUES=navigator.userAgentData&&navigator.userAgentData.brands?navigator.userAgentData.brands.map(m=>m.brand).join("|"):"";
+const VRAI_CHROME=NAVIGATEUR==="chrome"&&!navigator.brave&&!/Edg|OPR|Vivaldi|DuckDuckGo|YaBrowser|MiuiBrowser|HuaweiBrowser|UCBrowser|Ecosia/i.test(UA)&&(!MARQUES||/Google Chrome/.test(MARQUES));
+const PASSER_PAR_CHROME=APPAREIL==="android"&&!VRAI_CHROME;
 const INSTALLEE=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
 
 /* ---------- Les gestes ---------- */
@@ -111,11 +116,11 @@ const GESTES={
     `Choisissez <b>Sur l’écran d’accueil</b><small>Faites défiler la liste vers le bas pour le trouver.</small>`,
     `Touchez <b>Ajouter</b><small>Si « Ouvrir comme app web » s’affiche, laissez-le activé.</small>`],
     "« Sur l’écran d’accueil » n’apparaît pas ? Ouvrez cette page dans Safari (l’icône en forme de boussole), puis recommencez."),
-  android:()=>NAVIGATEUR==="samsung"&&APPAREIL==="android"
-    ?`<h2>Sur votre téléphone Samsung</h2><p>Le plus sûr est de passer par <b>Chrome</b>, l’autre navigateur de votre téléphone.</p><a class="bt plein" href="${VERS_CHROME}">Ouvrir dans Chrome</a>
-      <p class="aide" style="margin-top:20px">Rien ne s’ouvre ? Gardez la page d’accueil dans vos favoris : touchez l’étoile, à côté de l’adresse. Et la lettre arrive toujours par mail.</p>`
+  android:()=>PASSER_PAR_CHROME
+    ?`<h2>Sur votre téléphone Android</h2><p>Le plus sûr est de passer par <b>Chrome</b>. Touchez ce bouton : la même page s’y ouvrira.</p><a class="bt plein" href="${VERS_CHROME}">Ouvrir dans Chrome</a>
+      <p class="aide" style="margin-top:20px">Rien ne s’ouvre, ou vous n’avez pas Chrome ? Ce n’est pas grave : la lettre arrive toujours par mail, et toutes se lisent sur <a href="./" style="color:var(--bronze)">la page d’accueil</a>.</p>`
     :etapes("Sur votre téléphone Android",[`Touchez les trois points ${POINTS}<small>Ils sont en haut ou en bas, à droite.</small>`,"Choisissez <b>Ajouter à l’écran d’accueil</b><small>Il peut aussi s’appeler « Installer l’application ».</small>",ajouter],
-    NAVIGATEUR==="firefox"?"Vous ne trouvez pas cette ligne ? Ouvrez cette page dans Chrome, puis recommencez.":"Vous ne trouvez pas cette ligne ? Dans le même menu, touchez « Ouvrir dans Chrome », puis recommencez."),
+    "Vous ne trouvez pas cette ligne ? Dans le même menu, touchez « Ouvrir dans Chrome », puis recommencez."),
   ordinateur:()=>{
     const mac=/Macintosh/.test(UA)&&!ipad,touche=mac?"⌘ + D":"Ctrl + D";
     if(mac&&NAVIGATEUR==="safari")return etapes("Sur votre Mac",["Ouvrez le menu <b>Fichier</b>, tout en haut de l’écran","Choisissez <b>Ajouter au Dock</b>","Cliquez sur <b>Ajouter</b>"],`« Ajouter au Dock » n’apparaît pas ? Ouvrez <a href="./" style="color:var(--bronze)">la page d’accueil</a>, puis appuyez sur ${touche} pour la garder dans vos favoris.`);
@@ -128,8 +133,17 @@ const sortir=()=>`<h2>Encore un petit pas</h2><p>Cette page s’est ouverte à l
 
 /* ---------- Afficher ---------- */
 let invite=null,vu=APPAREIL;
-const fini=()=>{$("titre").textContent="C’est fait !";$("intro").textContent="L’icône est sur votre écran d’accueil. Elle ouvrira toujours la dernière lettre.";
-  $("rassure").hidden=document.querySelector(".questions").hidden=true;$("geste").innerHTML='<a class="bt plein" href="./#derniere">Lire la dernière lettre</a>'};
+const LIRE='<a class="bt plein" href="./#derniere">Lire la dernière lettre</a>';
+const ecran=(titre,intro,geste)=>{$("titre").textContent=titre;$("intro").innerHTML=intro;
+  $("rassure").hidden=document.querySelector(".questions").hidden=true;$("geste").innerHTML=geste};
+const fini=()=>ecran("C’est fait !",APPAREIL==="ordinateur"?"L’icône est sur votre ordinateur. Elle ouvrira toujours la dernière lettre.":"L’icône est sur votre écran d’accueil. Elle ouvrira toujours la dernière lettre.",LIRE);
+/* le navigateur annonce l'installation même quand l'icône n'apparaît pas : on demande, on n'affirme pas */
+const verifier=()=>ecran("Allez voir votre écran d’accueil","Cherchez l’icône ci-dessus. Elle s’appelle <b>La Villette</b>. Elle peut mettre une minute à arriver, et se poser sur votre dernier écran.",
+  '<h2>Voyez-vous l’icône ?</h2><button class="bt plein" type="button" id="oui">Oui, je la vois</button><button class="bt" type="button" id="non">Non, je ne la trouve pas</button>');
+const introuvable=()=>ecran("Ce n’est pas grave","Rien n’est abîmé, et la lettre arrive toujours par mail.",
+  '<h2>Deux endroits où regarder</h2><ol><li>Faites glisser tous vos écrans d’accueil, <b>jusqu’au dernier</b>.</li><li>Ouvrez la liste de vos applications et cherchez <b>La Villette</b>.</li></ol>'
+  +'<p class="aide" style="margin-bottom:20px">Toujours rien ? N’insistez pas : lisez la lettre dans vos mails, ou ici.</p>'+LIRE);
+const noter=v=>{try{v?localStorage.setItem("rv-appli","installee"):localStorage.removeItem("rv-appli")}catch(_){}};
 const afficher=()=>{
   const ici=vu===APPAREIL;
   $("geste").innerHTML=ici&&DANS_APPLI?sortir():ici&&invite?`<button class="bt plein" type="button" id="installer" style="margin:0">Installer</button><p class="gris" style="margin:12px 0 0">Votre ${APPAREIL==="android"?"téléphone":"ordinateur"} vous demandera de confirmer.</p>`:GESTES[vu]();
@@ -138,16 +152,18 @@ const afficher=()=>{
 $("autres").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){vu=b.dataset.a;afficher();$("geste").scrollIntoView({block:"start"})}});
 $("geste").addEventListener("click",async e=>{
   if(e.target.id==="installer"&&invite){const i=invite;invite=null;i.prompt();const{outcome}=await i.userChoice;if(outcome!=="accepted")afficher()}
+  if(e.target.id==="oui"){fini();scrollTo(0,0)}
+  if(e.target.id==="non"){noter(false);introuvable();scrollTo(0,0)}
   if(e.target.id==="copier"){let ok=true;try{await navigator.clipboard.writeText(ADRESSE)}catch(_){ok=false}
     $("copie").textContent=ok?`Adresse copiée. Collez-la dans ${APPAREIL==="android"?"Chrome":"Safari"}.`:"L’adresse à recopier : "+ADRESSE}
 });
 /* Chrome n'autorise le bouton qu'après un premier toucher et environ 30 secondes sur le site.
    S'il arrive tôt, il remplace les étapes ; s'il arrive tard, il s'ajoute dessous, pour ne pas déranger la lecture.
-   Samsung Internet : jamais de bouton, car Google Play Protect y bloque l'installation avec un message inquiétant (vu en 2026) */
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();if(NAVIGATEUR==="samsung")return;invite=e;
+   Sur Android, hors du vrai Chrome : jamais de bouton (voir PASSER_PAR_CHROME) */
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();if(PASSER_PAR_CHROME)return;invite=e;
   if(performance.now()<2500||vu!==APPAREIL||DANS_APPLI)return afficher();
   if(!$("installer"))$("geste").insertAdjacentHTML("beforeend",'<p class="aide" style="color:inherit">Ou, plus simplement :</p><button class="bt plein" type="button" id="installer" style="margin:0">Installer</button>')});
-addEventListener("appinstalled",()=>{try{localStorage.setItem("rv-appli","installee")}catch(_){}fini()});
+addEventListener("appinstalled",()=>{noter(true);APPAREIL==="android"?verifier():fini();scrollTo(0,0)});
 $("adresse").textContent=location.host;
 INSTALLEE?fini():afficher();
 }
