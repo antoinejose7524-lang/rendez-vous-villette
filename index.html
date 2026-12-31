@@ -444,6 +444,9 @@ function porte(inscrit){
   r.querySelectorAll("[data-nouveau]").forEach(x=>x.hidden=inscrit);r.querySelectorAll("[data-inscrit]").forEach(x=>x.hidden=!inscrit);
   r.classList.toggle("deja",inscrit)}
 document.querySelector("[data-porte]").addEventListener("click",()=>porte(!document.getElementById("recevoir").classList.contains("deja")));
+/* lien direct depuis une lettre : …/villette/#portrait ouvre le formulaire des inscrits */
+const parLien=()=>{if(location.hash!=="#portrait")return;porte(true);history.replaceState(null,"","#recevoir")};
+addEventListener("hashchange",parLien);parLien();
 
 /* l'inscription : tout part à Brevo en une fois, la réponse s'affiche sur place */
 document.querySelector(".inscrire").addEventListener("submit",async e=>{
