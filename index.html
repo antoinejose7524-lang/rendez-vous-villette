@@ -78,7 +78,7 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
 .petit .tete,.petit .bloc{padding:32px 24px 24px}.petit .tete{padding-top:14px;padding-bottom:14px}
 .petit h1{font-size:30px;letter-spacing:normal}.petit h2{font-size:21px}
 .inscrire>label{display:block;font-weight:700;margin:20px 0 6px}
-.inscrire input[type=email],.inscrire textarea{display:block;width:100%;padding:12px 14px;border:1.5px solid var(--gris);border-radius:12px;background:var(--feuille);color:var(--encre);font:inherit}
+.inscrire input[type=email],.inscrire input[type=text],.inscrire textarea{display:block;width:100%;padding:12px 14px;border:1.5px solid var(--gris);border-radius:12px;background:var(--feuille);color:var(--encre);font:inherit}
 .inscrire textarea{min-height:140px;resize:vertical;field-sizing:content}.inscrire .note{margin:6px 0 0}
 .inscrire h3{font-size:19px;line-height:1.3;margin:28px 0 6px}
 #recevoir details{border-top:1px solid var(--trait);padding:0}.inscrire details:last-of-type{border-bottom:1px solid var(--trait)}
@@ -89,6 +89,10 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
 .inscrire .mot{display:block;margin:0 0 10px}
 .inscrire fieldset{border:0;margin:0 0 18px;padding:0}.inscrire fieldset:last-child{margin:0}.inscrire legend{padding:0;margin:0 0 8px;font-weight:700}
 .inscrire fieldset>p{margin:0 0 10px}
+.deja .inscrire .bt{margin-top:18px}
+.porte{display:block;min-height:44px;margin:-6px 0 -8px;padding:8px 0;border:0;background:none;color:var(--bronze);font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.champ{margin:0 0 18px}.champ label{display:block;font-weight:700;margin:0 0 8px}
+.inscrire .idee{width:auto;padding:9px 18px;min-height:44px;margin:0 0 12px}
 [data-fini]{outline:0}.geste{font-size:28px;line-height:1.2;font-weight:700;margin:16px 0 8px!important}.suite{font-size:21px;line-height:1.4;font-weight:700}
 .portrait{margin-top:28px;padding-top:20px;border-top:1px solid var(--trait);min-height:240px}.portrait .lb{margin:0 0 8px}.portrait [data-mots]{font-size:18px;margin:0}.portrait [data-mots] span{display:block}.portrait [data-mots] span+span{margin-top:12px}
 .points{display:none;gap:8px;margin:14px 0 0!important}.pense .points{display:flex}
@@ -152,47 +156,57 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
 
   <section class="bloc" id="recevoir">
     <p class="lb">Recevoir la lettre</p>
-    <h2>Recevez la lettre par mail</h2>
+    <h2 data-t="Complétez votre portrait">Recevez la lettre par mail</h2>
     <div data-fini hidden tabindex="-1">
-      <p class="geste">Il reste un geste&nbsp;!</p>
+      <p class="geste" data-geste>Il reste un geste&nbsp;!</p>
       <p class="suite">Ouvrez le mail que je viens de vous envoyer, et touchez le lien pour confirmer.</p>
       <p>Il n’est pas là&nbsp;? Attendez une minute, puis regardez dans les indésirables.</p>
       <div class="portrait"><p class="lb">Pendant ce temps</p><p data-mots aria-live="polite"></p><p class="points" aria-hidden="true"><i></i><i></i><i></i></p></div>
     </div>
     <div data-saisie>
-    <p id="reprise">La lettre est gratuite.</p>
+    <p id="reprise" data-nouveau>La lettre est gratuite.</p>
+    <p data-inscrit hidden>Vous recevez déjà la lettre&nbsp;? Ajoutez une touche à votre portrait, si cela vous amuse. Une seule suffit, et ce que vous laissez vide ne change pas.</p>
+    <button class="porte" type="button" data-porte data-t="Pas encore inscrit&nbsp;? Recevez la lettre">Déjà inscrit&nbsp;? Complétez votre portrait</button>
     <form class="inscrire" method="post" action="https://eaa7dcfd.sibforms.com/serve/MUIFAK5O5YoDaFwtQWDyOpnKc2_FHHI-eESm3DxccL8mRkqx3yaoyurYTjcWc8YsjvoJFTYgk_iYQGwZ1e3jktlH_VvPgYGcWDpiN9zd1NypPGvrr4H4nYq-t0O9j9hfv8rcmKFCWFsLX04pM0sc0YcsVLDzu5cVgIot1CmdQPJQRDCZQ8v7c7-bZtAFWjXvTbUyXu_NkaZo-nHupQ==">
-      <label for="i-mail">Votre adresse mail</label>
+      <label for="i-mail" data-t="L’adresse où vous recevez la lettre">Votre adresse mail</label>
       <input id="i-mail" name="EMAIL" type="email" autocomplete="email" inputmode="email" required>
+      <label for="i-nom">Comment puis-je vous appeler&nbsp;?</label>
+      <input id="i-nom" name="PRENOM" type="text" autocomplete="given-name" maxlength="40" aria-describedby="i-nom-aide">
+      <p class="note" id="i-nom-aide">Un prénom, un pseudo, ou rien du tout.</p>
       <h3>Faisons un peu connaissance&nbsp;!</h3>
       <p>Quelques mots sur vous, si vous en avez envie, comme à un voisin autour d’un café. Cochez, écrivez, ou passez directement au bouton.</p>
       <details>
         <summary>Cocher ce qui me plaît</summary>
+        <p data-inscrit hidden>Vous aviez déjà coché des cases&nbsp;? Cochez de nouveau tout ce qui vous plaît&nbsp;: ces choix remplaceront les anciens.</p>
         <fieldset data-envies="Aimerait lire"><legend>Qu’est-ce qui vous ferait plaisir&nbsp;?</legend><p>Vous pouvez choisir autant de thèmes que vous le souhaitez.</p><div class="puces"><label><input type="checkbox" value="Sorties et concerts"><span>Sorties et concerts</span></label><label><input type="checkbox" value="Expositions et musées"><span>Expositions et musées</span></label><label><input type="checkbox" value="Histoire du quartier"><span>Histoire du quartier</span></label><label><input type="checkbox" value="Portraits d’habitants"><span>Portraits d’habitants</span></label><label><input type="checkbox" value="Marchés et recettes"><span>Marchés et recettes</span></label><label><input type="checkbox" value="Nature et canal"><span>Nature et canal</span></label><label><input type="checkbox" value="Idées en famille"><span>Idées en famille</span></label><label><input type="checkbox" value="Entraide entre voisins"><span>Entraide entre voisins</span></label><label><input type="checkbox" value="Démarches et numérique"><span>Démarches et numérique</span></label><label><input type="checkbox" value="Énigmes et jeux"><span>Énigmes et jeux</span></label></div></fieldset>
+        <div class="champ"><label for="i-sujet">Un sujet vous manque&nbsp;? Soufflez‑le‑moi.</label><input id="i-sujet" name="SUJET" type="text" maxlength="150" autocomplete="off"></div>
+        <fieldset data-rythme><legend>Quel rythme vous irait le mieux&nbsp;?</legend><div class="puces" data-un><label><input type="checkbox" value="Chaque matin, avec mon café"><span>Chaque matin, avec mon café</span></label><label><input type="checkbox" value="Une fois par semaine, l’essentiel"><span>Une fois par semaine, l’essentiel</span></label><label><input type="checkbox" value="Seulement mes thèmes préférés"><span>Seulement mes thèmes préférés</span></label></div><p class="note">Pour l’instant, la lettre est la même pour tous. Vos réponses m’aident à préparer la suite.</p></fieldset>
         <fieldset data-envies="Âge"><legend>Votre âge</legend><div class="puces" data-un><label><input type="checkbox" value="Moins de 25 ans"><span>Moins de 25 ans</span></label><label><input type="checkbox" value="25 à 39 ans"><span>25 à 39 ans</span></label><label><input type="checkbox" value="40 à 59 ans"><span>40 à 59 ans</span></label><label><input type="checkbox" value="60 à 74 ans"><span>60 à 74 ans</span></label><label><input type="checkbox" value="75 ans et plus"><span>75 ans et plus</span></label></div></fieldset>
         <fieldset data-envies="Coin"><legend>Votre coin</legend><div class="puces" data-un><label><input type="checkbox" value="Bassin de la Villette"><span>Bassin de la Villette</span></label><label><input type="checkbox" value="Flandre"><span>Flandre</span></label><label><input type="checkbox" value="Rosa Parks"><span>Rosa Parks</span></label><label><input type="checkbox" value="Buttes-Chaumont"><span>Buttes-Chaumont</span></label><label><input type="checkbox" value="Place des Fêtes"><span>Place des Fêtes</span></label><label><input type="checkbox" value="Belleville"><span>Belleville</span></label><label><input type="checkbox" value="Ailleurs dans le 19e"><span>Ailleurs dans le 19e</span></label><label><input type="checkbox" value="Hors du 19e"><span>Hors du 19e</span></label></div></fieldset>
       </details>
       <details>
         <summary>Écrire quelques mots</summary>
         <label class="mot" for="i-mot">Ce que vous aimez, vos passions, votre métier d’hier ou d’aujourd’hui, vos souvenirs du quartier, une curiosité, une idée… Quelques mots suffisent. Il n’y a pas de bonne ou de mauvaise réponse.</label>
+        <button class="bt idee" type="button" data-idee>Inspirez-moi</button>
         <textarea id="i-mot" name="PRESENTATION" rows="5" maxlength="500" aria-describedby="i-reste"></textarea>
-        <p class="note" id="i-reste">500 caractères au plus</p>
+        <p class="note" id="i-reste">Une seule phrase suffit.</p>
       </details>
-      <p class="note" style="margin:14px 0 0">Rien ne presse&nbsp;: vous pourrez compléter ou modifier plus tard, en répondant à une lettre.</p>
+      <p class="note" data-nouveau style="margin:14px 0 0">Rien ne presse&nbsp;: vous pourrez y revenir.</p>
       <input type="hidden" name="ENVIES" value="">
+      <input type="hidden" name="RYTHME" value="">
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <input type="hidden" name="locale" value="fr">
-      <button class="bt plein" type="submit">Je m’inscris</button>
+      <button class="bt plein" type="submit" data-t="J’ajoute ma touche">Je m’inscris</button>
       <p data-reponse role="status" hidden style="margin:12px 0 0;font-weight:700"></p>
     </form>
-    <p class="note" style="margin:12px 0 0">Vous recevrez un mail&nbsp;: touchez le lien pour confirmer.</p>
+    <p class="note" style="margin:12px 0 0" data-t="Vous recevrez un mail&nbsp;: touchez le lien pour confirmer que c’est bien vous.">Vous recevrez un mail&nbsp;: touchez le lien pour confirmer.</p>
     <details class="fin">
       <summary>Pourquoi cette petite présentation&nbsp;?</summary>
       <p>Cette lettre est encore en phase de test, et elle se construit avec ceux qui la lisent. Mieux vous connaître m’aide à choisir les sujets et à trouver le ton juste.</p>
       <p>Un quartier, ce sont d’abord des habitants, des histoires et des envies différentes&nbsp;: c’est cela que j’aimerais faire vivre ici.</p>
     </details>
     <p class="note" style="margin:14px 0 0">Partagez seulement ce que vous voulez, et gardez pour vous ce qui est confidentiel. Vos réponses sont enregistrées avec votre adresse dans Brevo, notre outil d’envoi, tant que vous êtes inscrit. Je les lis moi-même, parfois avec l’aide de l’IA, seulement pour améliorer la lettre. Vous pouvez tout faire effacer à tout moment.</p>
-    <p class="note" style="margin:12px 0 0">Pas de mail reçu ? Regardez dans les indésirables, ou <a data-prevenir href="#" style="color:inherit">demandez votre inscription par mail</a>.</p>
+    <p class="note" data-nouveau style="margin:12px 0 0">Pas de mail reçu ? Regardez dans les indésirables, ou <a data-prevenir href="#" style="color:inherit">demandez votre inscription par mail</a>.</p>
     </div>
     <p data-secours hidden style="margin:12px 0 0;overflow-wrap:anywhere" role="status"></p>
   </section>
@@ -351,7 +365,19 @@ DUOS=[["Histoire du quartier","Marchés et recettes","Vous connaissez le prénom
 ["Sorties et concerts","Énigmes et jeux","Vous aimez jouer. Mais pas avec les horaires du dernier métro."],
 ["Histoire du quartier","Nature et canal","Vous connaissez les vieux arbres et les vieilles histoires."],
 ["Marchés et recettes","Idées en famille","Vous faites les courses pour quatre. Vous cuisinez pour huit."],
-["Portraits d’habitants","Histoire du quartier","Vous aimez savoir qui habite ici. Et qui habitait là avant."]],
+["Portraits d’habitants","Histoire du quartier","Vous aimez savoir qui habite ici. Et qui habitait là avant."],
+["Nature et canal","Énigmes et jeux","Vous cherchez des indices là où les autres voient des canards."],
+["Expositions et musées","Nature et canal","Pour vous, le parc est un musée à ciel ouvert. Et les canards sont en collection permanente."],
+["Marchés et recettes","Entraide entre voisins","Vous cuisinez pour vous, et un peu pour la voisine. Tout l’escalier est au courant."],
+["Sorties et concerts","Idées en famille","Vous voulez sortir. Les enfants aussi. Il reste à choisir qui choisit."],
+["Histoire du quartier","Démarches et numérique","Les vieilles archives ne vous font pas peur. Les formulaires en ligne non plus."]],
+/* trois thèmes ensemble : plus rare, donc prioritaire */
+TRIOS=[["Histoire du quartier","Portraits d’habitants","Entraide entre voisins","Vous connaissez les murs, les gens et les clés de secours. Le quartier peut dormir tranquille."],
+["Sorties et concerts","Expositions et musées","Idées en famille","Un concert, une expo, un goûter. Et nous ne sommes que mercredi."],
+["Marchés et recettes","Nature et canal","Idées en famille","Vous rentrez du marché par le canal. Le pain n’arrive jamais entier."],
+["Histoire du quartier","Portraits d’habitants","Énigmes et jeux","Avec vous, même le vieux banc du square finit par raconter ce qu’il a vu."]],
+/* des débuts de phrase pour ceux qui ne savent pas quoi écrire */
+IDEES=["Mon endroit secret dans le quartier, c’est ","Si j’étais un commerce du quartier, je serais ","La dernière chose qui m’a fait sourire dans la rue : ","Je pourrais parler pendant des heures de ","Un jour, j’aimerais apprendre à ","Pour faire visiter le quartier à un ami, je commencerais par ","J’ai toujours voulu savoir pourquoi ","Le dimanche matin, on me trouve ","Un métier que j’ai fait, ou que j’aurais aimé faire : ","Le meilleur goûter du quartier, selon moi : "],
 AGES={
 "Moins de 25 ans":"Vous connaissez peut-être déjà le quartier mieux que ceux qui y habitent depuis trente ans.",
 "25 à 39 ans":"Vous avez sûrement mille choses à faire, et vous avez trouvé le temps de passer me voir. Bravo !",
@@ -374,11 +400,11 @@ FINS=["Voilà, nous commençons à nous connaître. Le café, ce sera pour une p
 "Nous voilà voisins de lettre. Votre réputation dans le quartier, elle, reste à construire !"],
 FINS_TOUS=["Vous y êtes presque. Attention, je risque de vous donner envie de sortir.",
 "C’est un début. Les meilleures conversations commencent souvent comme ça."],
-MERCIS=["Merci pour ces quelques mots. Maintenant, c’est à moi de vous surprendre.","Merci pour ces quelques mots. Je les lirai avec un café."];
+MERCIS=["Merci pour ces quelques mots. Maintenant, c’est à moi de vous surprendre.","Merci pour ces quelques mots. Je les lirai avec un café.","Merci pour ces quelques mots. Je les garde dans ma réserve d’idées."];
 const auHasard=l=>l[Math.floor(Math.random()*l.length)];
 /* trois lignes au plus : thème ou combinaison, parfois l'âge ou le coin, puis une conclusion */
 function portrait(themes,age,coin,ecrit){
-  const l=[],duos=DUOS.filter(x=>themes.includes(x[0])&&themes.includes(x[1])).map(x=>x[2]),clins=[AGES[age],COINS[coin]].filter(Boolean),coche=themes.length||clins.length;
+  const l=[],trouve=d=>d.filter(x=>x.slice(0,-1).every(t=>themes.includes(t))).map(x=>x[x.length-1]),trios=trouve(TRIOS),duos=trios.length?trios:trouve(DUOS),clins=[AGES[age],COINS[coin]].filter(Boolean),coche=themes.length||clins.length;
   if(themes.length>5)l.push(TOUT);
   else if(themes.length)l.push(auHasard(duos.length&&Math.random()<.7?duos:themes.flatMap(x=>THEMES[x])));
   else if(!coche&&!ecrit)l.push(RIEN);
@@ -392,21 +418,43 @@ function montrer(lignes){
   minuteries=[setTimeout(()=>{m.textContent="Attendez, je crois que je vous vois"},1500),
   setTimeout(()=>{k.classList.remove("pense");lb.textContent="Votre portrait, pas du tout sérieux";
     m.replaceChildren(...lignes.map(t=>{const s=document.createElement("span");s.textContent=t;return s}))},3000)]}
+/* « Inspirez-moi » : propose un début de phrase, sans jamais effacer ce que la personne a écrit */
+let idee="";
+const mot=document.getElementById("i-mot"),sansIdee=v=>{v=v.trimEnd();const i=idee.trimEnd();return (i&&v.endsWith(i)?v.slice(0,-i.length):v).trimEnd()};
+const reste=()=>{const n=500-mot.value.length;document.getElementById("i-reste").textContent=n<=80?"Encore "+n+(n>1?" caractères":" caractère"):"Une seule phrase suffit."};
+document.querySelector("[data-idee]").addEventListener("click",()=>{
+  const deja=sansIdee(mot.value),i=auHasard(IDEES.filter(x=>x!==idee&&!deja.includes(x))),v=(deja?deja+"\n":"")+i;
+  if(i&&v.length<=460){idee=i;mot.value=v}
+  mot.focus();mot.setSelectionRange(mot.value.length,mot.value.length);reste()});
+mot.addEventListener("input",reste);
 let dernier=[];
 function fini(f){
   const c=[...f.querySelectorAll("[data-envies]")].map(g=>[...g.querySelectorAll(":checked")].map(x=>x.value));
-  dernier=[c[0],c[1][0],c[2][0],!!f.elements.PRESENTATION.value.trim()];
-  const z=document.querySelector("[data-fini]");
-  document.querySelector("[data-saisie]").hidden=true;z.hidden=false;f.reset();
+  dernier=[c[0],c[1][0],c[2][0],!!sansIdee(f.elements.PRESENTATION.value)];
+  const z=document.querySelector("[data-fini]"),nom=f.elements.PRENOM.value.trim();
+  z.querySelector("[data-geste]").textContent="Il reste un geste"+(nom?", "+nom:"")+"\u00a0!";
+  document.querySelector("[data-saisie]").hidden=true;z.hidden=false;f.reset();idee="";reste();
   document.getElementById("recevoir").scrollIntoView();z.focus({preventScroll:true});
   montrer(portrait(...dernier))}
+
+/* deux portes, un seul formulaire : s'inscrire, ou compléter son portrait quand on est déjà inscrit */
+function porte(inscrit){
+  const r=document.getElementById("recevoir");
+  r.querySelectorAll("[data-t]").forEach(x=>{if(!x.dataset.n)x.dataset.n=x.textContent;x.textContent=inscrit?x.dataset.t:x.dataset.n});
+  r.querySelectorAll("[data-nouveau]").forEach(x=>x.hidden=inscrit);r.querySelectorAll("[data-inscrit]").forEach(x=>x.hidden=!inscrit);
+  r.classList.toggle("deja",inscrit)}
+document.querySelector("[data-porte]").addEventListener("click",()=>porte(!document.getElementById("recevoir").classList.contains("deja")));
 
 /* l'inscription : tout part à Brevo en une fois, la réponse s'affiche sur place */
 document.querySelector(".inscrire").addEventListener("submit",async e=>{
   e.preventDefault();const f=e.target,b=f.querySelector("button"),p=f.querySelector("[data-reponse]");
   const dit=t=>{p.textContent=t;p.hidden=false};b.disabled=true;
   f.elements.ENVIES.value=[...f.querySelectorAll("[data-envies]")].map(g=>[g.dataset.envies,[...g.querySelectorAll(":checked")].map(x=>x.value).join(", ")]).filter(x=>x[1]).map(x=>x.join(" : ")).join(" | ");
-  try{const r=await fetch(f.action+"?isAjax=1",{method:"POST",body:new FormData(f)}),j=await r.json();
+  mot.value=sansIdee(mot.value); /* un début de phrase laissé tel quel ne part pas */
+  f.elements.RYTHME.value=(f.querySelector("[data-rythme] :checked")||{value:""}).value;
+  /* une case vide effacerait l'ancienne réponse d'un inscrit : on n'envoie que ce qui est rempli */
+  const d=new FormData(f);["PRENOM","SUJET","PRESENTATION","ENVIES","RYTHME"].forEach(k=>{if(!d.get(k).trim())d.delete(k)});
+  try{const r=await fetch(f.action+"?isAjax=1",{method:"POST",body:d}),j=await r.json();
     /* Brevo répond « success » sans message quand il écarte l'envoi en silence : ce n'est pas une inscription */
     if(r.ok&&j.success&&j.message){fini(f)}
     else dit("L’inscription n’a pas fonctionné. Vérifiez votre adresse et recommencez.")
