@@ -148,7 +148,7 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
   <section class="bloc" id="pourquoi">
     <p class="lb">Pourquoi cette lettre</p>
     <h2>La radio de mon père</h2>
-    <p>Mon père, agriculteur, écoutait chaque matin Radio Quatre Cantons, la radio locale : on y apprenait les décès, les mariages, l’ouverture d’un commerce, les articles à vendre, souvent agricoles, une brebis, du cidre contre des confitures. C’était simple, et ça créait du lien.</p>
+    <p>Mon père, agriculteur, écoutait chaque matin Radio Quatre Cantons, la radio locale : on y apprenait les décès, les mariages, l’ouverture d’un commerce, les petites annonces, souvent agricoles : une brebis à vendre, du foin, des plants de tomates à donner. C’était simple, et ça créait du lien.</p>
     <p>Dans le 19e, on se croise tous les jours sans se connaître. Cette lettre veut nous rapprocher, un peu chaque matin, comme la radio de mon père rapprochait les voisins.</p>
     <p>Elle est pour tous les habitants : croyants ou non, jeunes ou moins jeunes, habitants de longue date ou nouveaux arrivés. D’abord le quartier. Et, pour qui le souhaite, une courte parole à méditer en fin de lettre, libre à lire ou à passer.</p>
     <p style="margin:20px 0 0">Antoine José</p>
@@ -160,7 +160,10 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
     <div data-fini hidden tabindex="-1">
       <p class="geste" data-geste>Il reste un geste&nbsp;!</p>
       <p class="suite">Ouvrez le mail que je viens de vous envoyer, et touchez le lien pour confirmer.</p>
-      <p>Il n’est pas là&nbsp;? Attendez une minute, puis regardez dans les indésirables.</p>
+      <p>Il n’est pas là&nbsp;? Attendez une minute, puis regardez dans les indésirables. Selon votre messagerie, ce dossier s’appelle «&nbsp;Spam&nbsp;», «&nbsp;Indésirables&nbsp;» ou «&nbsp;Courrier indésirable&nbsp;». Dans Gmail, regardez aussi l’onglet «&nbsp;Promotions&nbsp;».</p>
+      <p>Toujours rien&nbsp;? Écrivez-moi, le message est déjà prêt. Je m’en occupe.</p>
+      <a class="bt" data-introuvable href="#recevoir">Je n’ai pas trouvé le mail</a>
+      <p class="note" data-adresse hidden style="margin-top:10px"></p>
       <div class="portrait"><p class="lb">Pendant ce temps</p><p data-mots aria-live="polite"></p><p class="points" aria-hidden="true"><i></i><i></i><i></i></p></div>
     </div>
     <div data-saisie>
@@ -433,6 +436,8 @@ function fini(f){
   dernier=[c[0],c[1][0],c[2][0],!!sansIdee(f.elements.PRESENTATION.value)];
   const z=document.querySelector("[data-fini]"),nom=f.elements.PRENOM.value.trim();
   z.querySelector("[data-geste]").textContent="Il reste un geste"+(nom?", "+nom:"")+"\u00a0!";
+  /* le mail de confirmation s'est perdu : un message déjà écrit, avec l'adresse à inscrire */
+  z.querySelector("[data-introuvable]").href="mailto:"+BOITE+"?subject="+encodeURIComponent("Je n’ai pas trouvé le mail de confirmation")+"&body="+encodeURIComponent("Bonjour,\n\nJ’ai rempli le formulaire du site avec cette adresse : "+f.elements.EMAIL.value.trim()+"\n\nJe n’ai pas trouvé le mail de confirmation. Pouvez-vous m’aider ?\n\nMerci");
   document.querySelector("[data-saisie]").hidden=true;z.hidden=false;f.reset();idee="";reste();
   document.getElementById("recevoir").scrollIntoView();z.focus({preventScroll:true});
   montrer(portrait(...dernier))}
@@ -449,6 +454,8 @@ const parLien=()=>{if(location.hash!=="#portrait")return;porte(true);history.rep
 addEventListener("hashchange",parLien);parLien();
 
 /* l'inscription : tout part à Brevo en une fois, la réponse s'affiche sur place */
+/* certains appareils n'ouvrent pas de messagerie : l'adresse s'affiche alors en clair */
+document.querySelector("[data-introuvable]").addEventListener("click",()=>{const a=document.querySelector("[data-adresse]");a.textContent="Rien ne s’ouvre ? Écrivez-moi à "+BOITE;a.hidden=false});
 document.querySelector(".inscrire").addEventListener("submit",async e=>{
   e.preventDefault();const f=e.target,b=f.querySelector("button"),p=f.querySelector("[data-reponse]");
   const dit=t=>{p.textContent=t;p.hidden=false};b.disabled=true;
