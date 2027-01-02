@@ -416,13 +416,16 @@ function portrait(themes,age,coin,ecrit){
   if(clins.length&&(!themes.length||Math.random()<.6))l.push(auHasard(clins));
   l.push(ecrit?auHasard(MERCIS):!coche?auHasard(FINS_TOUS):Math.random()<.5?COEUR:auHasard([...FINS,...FINS_TOUS]));
   return l}
-let minuteries=[];
+let minuteries=[],guet;
 function montrer(lignes){
   const z=document.querySelector("[data-fini]"),m=z.querySelector("[data-mots]"),k=z.querySelector(".portrait"),lb=k.querySelector(".lb");
-  minuteries.forEach(clearTimeout);lb.textContent="Pendant ce temps";k.classList.add("pense");m.textContent="Je réfléchis à votre portrait";
-  minuteries=[setTimeout(()=>{m.textContent="Attendez, je crois que je vous vois"},1500),
+  minuteries.forEach(clearTimeout);if(guet)guet.disconnect();lb.textContent="Pendant ce temps";k.classList.add("pense");m.textContent="Je réfléchis à votre portrait";
+  /* l’attente ne commence que lorsque le cadre est à l’écran : sinon on la rate */
+  const lancer=()=>{minuteries=[setTimeout(()=>{m.textContent="Attendez, je crois que je vous vois"},1500),
   setTimeout(()=>{k.classList.remove("pense");lb.textContent="Votre portrait, pas du tout sérieux";
-    m.replaceChildren(...lignes.map(t=>{const s=document.createElement("span");s.textContent=t;return s}))},3000)]}
+    m.replaceChildren(...lignes.map(t=>{const s=document.createElement("span");s.textContent=t;return s}))},3000)]};
+  if(!window.IntersectionObserver){lancer();return}
+  guet=new IntersectionObserver(v=>{if(v.some(e=>e.intersectionRatio>.45)){guet.disconnect();lancer()}},{threshold:.5});guet.observe(k)}
 /* « Inspirez-moi » : propose un début de phrase, sans jamais effacer ce que la personne a écrit */
 let idee="";
 const mot=document.getElementById("i-mot"),sansIdee=v=>{v=v.trimEnd();const i=idee.trimEnd();return (i&&v.endsWith(i)?v.slice(0,-i.length):v).trimEnd()};
