@@ -11,7 +11,7 @@ if [ -e "$sortie" ] && [ -n "$(ls -A "$sortie")" ]; then
 fi
 
 mkdir -p "$sortie/villette"
-cp -- *.html *.png manifest.webmanifest "$sortie/villette/"
+cp -- *.html *.png *.js manifest.webmanifest "$sortie/villette/"
 cp -r lettres "$sortie/villette/"
 touch "$sortie/.nojekyll"
 
