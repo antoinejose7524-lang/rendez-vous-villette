@@ -52,7 +52,7 @@ var LIEU={"":[["du 19e"],["Quelque part près de chez vous"]],
 "Place des Fêtes":[["de la place des Fêtes"],["Du côté de la place des Fêtes","Là-haut, place des Fêtes"]],
 "Belleville":[["de Belleville"],["Dans une rue qui monte, à Belleville","Sur les hauteurs de Belleville"]],
 "Ailleurs dans le 19e":[["du 19e"],["Dans un coin du 19e qui mériterait d’être plus connu","Dans votre bout de 19e à vous"]],
-"Hors du 19e":[["d’à côté"],["Vous n’habitez pas le 19e, et pourtant vous voilà","Hors du 19e, mais avec un œil sur lui"]]};
+"Hors du 19e":[["d’à côté"],["Vous n’habitez pas le 19e, et pourtant vous voilà","Hors du 19e, un œil toujours sur lui"]]};
 var VIE={"":[""],
 "Moins de 25 ans":["à un âge où l’on dit oui avant de demander l’heure","avec plus d’idées que de batterie","avec le droit de tout essayer au moins une fois"],
 "25 à 39 ans":["entre deux choses urgentes","avec un agenda qui déborde et l’envie d’en être quand même","en courant un peu, mais avec le sourire"],
