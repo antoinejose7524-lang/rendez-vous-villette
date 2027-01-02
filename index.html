@@ -94,11 +94,9 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
 .champ{margin:0 0 18px}.champ label{display:block;font-weight:700;margin:0 0 8px}
 .inscrire .idee{width:auto;padding:9px 18px;min-height:44px;margin:0 0 12px}
 [data-fini]{outline:0}.geste{font-size:28px;line-height:1.2;font-weight:700;margin:16px 0 8px!important}.suite{font-size:21px;line-height:1.4;font-weight:700}
-.portrait{margin-top:28px;padding-top:20px;border-top:1px solid var(--trait);min-height:240px}.portrait .lb{margin:0 0 8px}.portrait [data-mots]{font-size:18px;margin:0}.portrait [data-mots] span{display:block}.portrait [data-mots] span+span{margin-top:12px}
-.points{display:none;gap:8px;margin:14px 0 0!important}.pense .points{display:flex}
-.points i{width:10px;height:10px;border-radius:50%;background:var(--bronze);animation:pt 1.2s ease-in-out infinite}.points i+i{animation-delay:.2s}.points i+i+i{animation-delay:.4s}
-@keyframes pt{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-6px)}}
-@media(prefers-reduced-motion:reduce){.points i{animation:none}}
+.portrait{margin-top:28px;padding-top:20px;border-top:1px solid var(--trait);min-height:240px}.portrait .lb{margin:0 0 12px}
+.portrait svg{display:block;width:210px;height:210px;margin:0 auto;border-radius:12px;background:#f8f2e6;overflow:hidden}.portrait svg *{transform-box:view-box}.portrait svg text{font-family:inherit}
+.portrait [data-mots]{margin-top:14px}.portrait [data-mots] p:first-child:not(:only-child){font-size:21px;line-height:1.3;font-weight:700;text-align:center}.portrait [data-mots] p:only-child{text-align:center}
 .puces{display:flex;flex-wrap:wrap;gap:8px}.puces label{position:relative;cursor:pointer}
 .puces input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .puces span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--gris);border-radius:22px;font-size:16px;line-height:1.25}
@@ -166,7 +164,7 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
       <p>Toujours rien&nbsp;? Écrivez-moi, le message est déjà prêt. Je m’en occupe.</p>
       <a class="bt" data-introuvable href="#recevoir">Je n’ai pas trouvé le mail</a>
       <p class="note" data-adresse hidden style="margin-top:10px"></p>
-      <div class="portrait"><p class="lb">Pendant ce temps</p><p data-mots aria-live="polite"></p><p class="points" aria-hidden="true"><i></i><i></i><i></i></p></div>
+      <div class="portrait"><p class="lb">Pendant ce temps</p><div data-dessin></div><div data-mots aria-live="polite"></div></div>
     </div>
     <div data-saisie>
     <p id="reprise" data-nouveau>La lettre est gratuite.</p>
@@ -272,6 +270,7 @@ h2{font-size:21px;line-height:1.3;margin:8px 0}
     <div class="garder" data-garder hidden><a href="installer.html">Gardez le rendez-vous sur votre téléphone</a><button type="button" aria-label="Ne plus proposer">×</button></div></nav>
 </div>
 
+<script src="portrait.js" defer></script>
 <script id="programme">
 {
 /* Écrire ce script sans ?. ?? ??= ||= : les téléphones d'avant 2020 ne les comprennent pas */
@@ -347,83 +346,19 @@ document.querySelectorAll("[data-un]").forEach(g=>g.addEventListener("change",e=
 
 /* la fin avec le sourire : des phrases écrites d'avance, tirées au hasard.
    Elles dépendent des thèmes, de l'âge et du coin cochés. Le texte libre n'est jamais lu ici : on remercie, c'est tout. */
-const THEMES={
-"Sorties et concerts":["Vous dites « juste une petite heure », et vous rentrez par le dernier métro.","Votre agenda est plein. Votre canapé vient de déposer une réclamation."],
-"Expositions et musées":["Vous lisez tous les petits panneaux. Même celui de l’extincteur.","Vous aimez regarder les œuvres. Et parfois, vous regardez aussi les visiteurs."],
-"Histoire du quartier":["Vous ralentissez devant chaque vieille plaque. Derrière vous, tout le trottoir ralentit aussi.","Vous savez ce qu’il y avait ici avant. Même quand personne n’avait posé la question."],
-"Portraits d’habitants":["Cinq minutes à l’arrêt de bus, et vous connaissez déjà trois vies entières.","Vous aimez les gens. Et les gens finissent généralement par vous raconter leur vie."],
-"Marchés et recettes":["Vous partez acheter trois tomates. Vous revenez avec un melon, du persil et une recette.","Vous connaissez les bons produits, les bons commerçants et les bons prétextes pour goûter."],
-"Nature et canal":["Les canards du canal vous reconnaissent. Certains vous attendent.","Vous observez les canards. Eux aussi ont probablement des choses à raconter."],
-"Idées en famille":["Dans votre sac, il y a un goûter, un deuxième goûter, et de quoi négocier.","Vous avez toujours une idée de sortie. Et trois solutions de repli en cas de pluie."],
-"Entraide entre voisins":["Vous descendez la poubelle, et vous remontez avec les courses de la voisine.","Vous rendez service sans compter. Et vous savez où trouver une bonne perceuse."],
-"Démarches et numérique":["On vous tend un téléphone qui ne marche plus. Vous l’éteignez, vous le rallumez. On crie au génie.","Vous n’avez peur ni des formulaires ni des mots de passe. Enfin, presque."],
-"Énigmes et jeux":["Vous aviez la réponse avant la fin de la question. Vous attendiez par politesse.","Vous aimez les mystères. Mais vous préférez quand même trouver la solution."]},
-DUOS=[["Histoire du quartier","Marchés et recettes","Vous connaissez le prénom du poissonnier, et celui de son grand-père."],
-["Sorties et concerts","Expositions et musées","Votre canapé s’ennuie. Il m’a écrit."],
-["Nature et canal","Idées en famille","Vous partez pour une petite promenade. Vous rentrez avec onze cailloux, et il faut tous les garder."],
-["Portraits d’habitants","Entraide entre voisins","Deux minutes pour acheter le pain, quarante pour rentrer : vous avez croisé tout l’immeuble."],
-["Histoire du quartier","Énigmes et jeux","Un jour, vous trouverez un passage secret. Prévenez-moi avant d’entrer."],
-["Sorties et concerts","Histoire du quartier","Vous sortez pour voir ce qui se passe. Et pour savoir ce qui s’est passé."],
-["Marchés et recettes","Nature et canal","Vous aimez le frais, le local et les promenades digestives."],
-["Expositions et musées","Portraits d’habitants","Vous aimez les belles œuvres. Mais les histoires humaines vous retiennent encore plus."],
-["Entraide entre voisins","Démarches et numérique","Vous dépannez les voisins. Même quand ils ont oublié leur mot de passe."],
-["Sorties et concerts","Énigmes et jeux","Vous aimez jouer. Mais pas avec les horaires du dernier métro."],
-["Histoire du quartier","Nature et canal","Vous connaissez les vieux arbres et les vieilles histoires."],
-["Marchés et recettes","Idées en famille","Vous faites les courses pour quatre. Vous cuisinez pour huit."],
-["Portraits d’habitants","Histoire du quartier","Vous aimez savoir qui habite ici. Et qui habitait là avant."],
-["Nature et canal","Énigmes et jeux","Vous cherchez des indices là où les autres voient des canards."],
-["Expositions et musées","Nature et canal","Pour vous, le parc est un musée à ciel ouvert. Et les canards sont en collection permanente."],
-["Marchés et recettes","Entraide entre voisins","Vous cuisinez pour vous, et un peu pour la voisine. Tout l’escalier est au courant."],
-["Sorties et concerts","Idées en famille","Vous voulez sortir. Les enfants aussi. Il reste à choisir qui choisit."],
-["Histoire du quartier","Démarches et numérique","Les vieilles archives ne vous font pas peur. Les formulaires en ligne non plus."]],
-/* trois thèmes ensemble : plus rare, donc prioritaire */
-TRIOS=[["Histoire du quartier","Portraits d’habitants","Entraide entre voisins","Vous connaissez les murs, les gens et les clés de secours. Le quartier peut dormir tranquille."],
-["Sorties et concerts","Expositions et musées","Idées en famille","Un concert, une expo, un goûter. Et nous ne sommes que mercredi."],
-["Marchés et recettes","Nature et canal","Idées en famille","Vous rentrez du marché par le canal. Le pain n’arrive jamais entier."],
-["Histoire du quartier","Portraits d’habitants","Énigmes et jeux","Avec vous, même le vieux banc du square finit par raconter ce qu’il a vu."]],
 /* des débuts de phrase pour ceux qui ne savent pas quoi écrire */
-IDEES=["Mon endroit secret dans le quartier, c’est ","Si j’étais un commerce du quartier, je serais ","La dernière chose qui m’a fait sourire dans la rue : ","Je pourrais parler pendant des heures de ","Un jour, j’aimerais apprendre à ","Pour faire visiter le quartier à un ami, je commencerais par ","J’ai toujours voulu savoir pourquoi ","Le dimanche matin, on me trouve ","Un métier que j’ai fait, ou que j’aurais aimé faire : ","Le meilleur goûter du quartier, selon moi : "],
-AGES={
-"Moins de 25 ans":"Vous connaissez peut-être déjà le quartier mieux que ceux qui y habitent depuis trente ans.",
-"25 à 39 ans":"Vous avez sûrement mille choses à faire, et vous avez trouvé le temps de passer me voir. Bravo !",
-"40 à 59 ans":"Vous avez sûrement quelques bonnes adresses en réserve. Elles m’intéressent.",
-"60 à 74 ans":"Vous avez de l’expérience, des idées et probablement quelques bonnes histoires.",
-"75 ans et plus":"Vous avez peut-être connu le quartier avant moi. J’aimerais bien vous écouter."},
-COINS={
-"Bassin de la Villette":"Vous avez de l’eau à deux pas. Il ne manque plus que les vacances.",
-"Flandre":"Vous êtes au cœur du quartier. J’espère que vous connaissez quelques raccourcis.",
-"Rosa Parks":"Autour de Rosa Parks, le quartier bouge. Vous ne manquez pas de raisons de sortir.",
-"Buttes-Chaumont":"Vous avez choisi les hauteurs. Il faut bien mériter la vue !",
-"Place des Fêtes":"Vous savez qu’une place porte bien son nom quand les habitants s’en mêlent.",
-"Belleville":"Belleville a du caractère. Et vous, probablement quelques bonnes adresses.",
-"Ailleurs dans le 19e":"Vous êtes peut-être un peu plus loin, mais vous êtes bien dans la famille.",
-"Hors du 19e":"Vous n’habitez pas le quartier, mais vous avez trouvé le chemin. C’est déjà bon signe !"},
-TOUT="Tout vous intéresse. J’ai cherché ce qui pourrait vous ennuyer, je cherche encore.",
-RIEN="Aucun thème coché. Mystérieux… cela me plaît.",
-COEUR="Merci d’avoir joué le jeu. Promis, il n’y aura pas d’interrogation écrite.",
-FINS=["Voilà, nous commençons à nous connaître. Le café, ce sera pour une prochaine fois.",
-"Nous voilà voisins de lettre. Votre réputation dans le quartier, elle, reste à construire !"],
-FINS_TOUS=["Vous y êtes presque. Attention, je risque de vous donner envie de sortir.",
-"C’est un début. Les meilleures conversations commencent souvent comme ça."],
-MERCIS=["Merci pour ces quelques mots. Maintenant, c’est à moi de vous surprendre.","Merci pour ces quelques mots. Je les lirai avec un café.","Merci pour ces quelques mots. Je les garde dans ma réserve d’idées."];
+const IDEES=["Mon endroit secret dans le quartier, c’est ","Si j’étais un commerce du quartier, je serais ","La dernière chose qui m’a fait sourire dans la rue : ","Je pourrais parler pendant des heures de ","Un jour, j’aimerais apprendre à ","Pour faire visiter le quartier à un ami, je commencerais par ","J’ai toujours voulu savoir pourquoi ","Le dimanche matin, on me trouve ","Un métier que j’ai fait, ou que j’aurais aimé faire : ","Le meilleur goûter du quartier, selon moi : "];
 const auHasard=l=>l[Math.floor(Math.random()*l.length)];
-/* trois lignes au plus : thème ou combinaison, parfois l'âge ou le coin, puis une conclusion */
-function portrait(themes,age,coin,ecrit){
-  const l=[],trouve=d=>d.filter(x=>x.slice(0,-1).every(t=>themes.includes(t))).map(x=>x[x.length-1]),trios=trouve(TRIOS),duos=trios.length?trios:trouve(DUOS),clins=[AGES[age],COINS[coin]].filter(Boolean),coche=themes.length||clins.length;
-  if(themes.length>5)l.push(TOUT);
-  else if(themes.length)l.push(auHasard(duos.length&&Math.random()<.7?duos:themes.flatMap(x=>THEMES[x])));
-  else if(!coche&&!ecrit)l.push(RIEN);
-  if(clins.length&&(!themes.length||Math.random()<.6))l.push(auHasard(clins));
-  l.push(ecrit?auHasard(MERCIS):!coche?auHasard(FINS_TOUS):Math.random()<.5?COEUR:auHasard([...FINS,...FINS_TOUS]));
-  return l}
 let minuteries=[],guet;
-function montrer(lignes){
+/* le portrait dessiné (portrait.js) : il n'apparaît que sous la confirmation, et ne commence qu'une fois à l'écran */
+function montrer(d){
   const z=document.querySelector("[data-fini]"),m=z.querySelector("[data-mots]"),k=z.querySelector(".portrait"),lb=k.querySelector(".lb");
-  minuteries.forEach(clearTimeout);if(guet)guet.disconnect();lb.textContent="Pendant ce temps";k.classList.add("pense");m.textContent="Je réfléchis à votre portrait";
-  /* l’attente ne commence que lorsque le cadre est à l’écran : sinon on la rate */
-  const lancer=()=>{minuteries=[setTimeout(()=>{m.textContent="Attendez, je crois que je vous vois"},1500),
-  setTimeout(()=>{k.classList.remove("pense");lb.textContent="Votre portrait, pas du tout sérieux";
-    m.replaceChildren(...lignes.map(t=>{const s=document.createElement("span");s.textContent=t;return s}))},3000)]};
+  minuteries.forEach(clearTimeout);if(guet)guet.disconnect();
+  k.hidden=!window.Portrait;if(k.hidden)return;
+  const lignes=Portrait.texte(d),jouer=Portrait.dessiner(k.querySelector("[data-dessin]"),d);
+  lb.textContent="Pendant ce temps";m.textContent="Je vous dessine…";
+  const lancer=()=>{const attente=jouer();minuteries=[setTimeout(()=>{lb.textContent="Votre portrait, pas du tout sérieux";
+    m.replaceChildren(...lignes.map(t=>{const p=document.createElement("p");p.textContent=t;return p}))},attente)]};
   if(!window.IntersectionObserver){lancer();return}
   guet=new IntersectionObserver(v=>{if(v.some(e=>e.intersectionRatio>.45)){guet.disconnect();lancer()}},{threshold:.5});guet.observe(k)}
 /* « Inspirez-moi » : propose un début de phrase, sans jamais effacer ce que la personne a écrit */
@@ -435,17 +370,16 @@ document.querySelector("[data-idee]").addEventListener("click",()=>{
   if(i&&v.length<=460){idee=i;mot.value=v}
   mot.focus();mot.setSelectionRange(mot.value.length,mot.value.length);reste()});
 mot.addEventListener("input",reste);
-let dernier=[];
 function fini(f){
   const c=[...f.querySelectorAll("[data-envies]")].map(g=>[...g.querySelectorAll(":checked")].map(x=>x.value));
-  dernier=[c[0],c[1][0],c[2][0],!!sansIdee(f.elements.PRESENTATION.value)];
+  const r=f.querySelector("[data-rythme] :checked"),d={themes:c[0],age:c[1][0]||"",coin:c[2][0]||"",rythme:r?r.value:"",ecrit:!!sansIdee(f.elements.PRESENTATION.value)};
   const z=document.querySelector("[data-fini]"),nom=f.elements.PRENOM.value.trim();
   z.querySelector("[data-geste]").textContent="Il reste un geste"+(nom?", "+nom:"")+"\u00a0!";
   /* le mail de confirmation s'est perdu : un message déjà écrit, avec l'adresse à inscrire */
   z.querySelector("[data-introuvable]").href="mailto:"+BOITE+"?subject="+encodeURIComponent("Je n’ai pas trouvé le mail de confirmation")+"&body="+encodeURIComponent("Bonjour,\n\nJ’ai rempli le formulaire du site avec cette adresse : "+f.elements.EMAIL.value.trim()+"\n\nJe n’ai pas trouvé le mail de confirmation. Pouvez-vous m’aider ?\n\nMerci");
   document.querySelector("[data-saisie]").hidden=true;z.hidden=false;f.reset();idee="";reste();
   document.getElementById("recevoir").scrollIntoView();z.focus({preventScroll:true});
-  montrer(portrait(...dernier))}
+  montrer(d)}
 
 /* deux portes, un seul formulaire : s'inscrire, ou compléter son portrait quand on est déjà inscrit */
 function porte(inscrit){
